@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Monthly Budget Calculator — Total Tech Theory</title>
+<meta name="description" content="See where your money goes: enter income and expenses, get your leftover and a percentage breakdown. Free, no signup, runs in your browser.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0b0f14;color:#e8eef4;padding:24px}main{max-width:640px;margin:auto}h1{font-size:32px}label{display:block;margin:14px 0 6px;color:#9fb4c4}input{width:100%;padding:12px;border-radius:10px;border:1px solid #2b3a47;background:#111922;color:#e8eef4}button{margin-top:18px;background:#e8eef4;color:#0b0f14;border:0;padding:13px 22px;border-radius:10px;font-weight:700;cursor:pointer}#out{background:#111922;border:1px solid #2b3a47;border-radius:10px;padding:16px;margin-top:18px;min-height:90px;line-height:1.7}.bar{height:10px;background:#2b3a47;border-radius:5px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:#7dd3fc}.card{border:1px solid #2b3a47;border-radius:14px;padding:20px;margin-top:28px}a{color:#7dd3fc}small{color:#6f8496}.neg{color:#f87171}.pos{color:#4ade80}</style></head>
+<body><main>
+<h1>Free Monthly Budget Calculator</h1>
+<p>Enter your monthly numbers (CAD). No signup — nothing leaves your browser.</p>
+<label>Monthly income ($)</label><input id="income" type="number" min="0" placeholder="e.g. 2700">
+<label>Rent / housing ($)</label><input id="rent" type="number" min="0" placeholder="e.g. 1100">
+<label>Food ($)</label><input id="food" type="number" min="0" placeholder="e.g. 530">
+<label>Transport ($)</label><input id="transport" type="number" min="0" placeholder="e.g. 170">
+<label>Other expenses ($)</label><input id="other" type="number" min="0" placeholder="e.g. 500">
+<button onclick="calc()">Calculate</button>
+<div id="out">Your breakdown will appear here.</div>
+<div class="card">
+<h2>Want the full tracker?</h2>
+<p><strong>Budget Tracker — $19 CAD.</strong> Spreadsheet with income/expense categories, planned-vs-actual formulas, a filled sample month, plus a printable monthly worksheet. Delivered by email after payment.</p>
+<p><a href="mailto:totaltechtheory@cyber-wizard.com?subject=Budget%20Tracker%20order">Order by email: totaltechtheory@cyber-wizard.com</a></p>
+<small>Real product, real delivery by email. No fake counters, no countdown timers.</small>
+</div>
+</main>
+<script>
+function val(id){return Math.max(0,parseFloat(document.getElementById(id).value)||0);}
+function money(n){return '$'+n.toFixed(2);}
+function calc(){
+  var income=val('income');
+  var rows=[['Rent / housing',val('rent')],['Food',val('food')],['Transport',val('transport')],['Other',val('other')]];
+  var total=rows.reduce(function(s,r){return s+r[1];},0);
+  var left=income-total;
+  var out=document.getElementById('out');
+  if(income<=0){out.innerHTML='Enter your monthly income first.';return;}
+  var html='<strong>Total expenses:</strong> '+money(total)+' ('+(total/income*100).toFixed(1)+'% of income)<br>';
+  html+='<strong>Leftover:</strong> <span class="'+(left<0?'neg':'pos')+'">'+money(left)+'</span> ('+(left/income*100).toFixed(1)+'% of income)<br><br>';
+  rows.forEach(function(r){
+    var pct=r[1]/income*100;
+    html+=r[0]+': '+money(r[1])+' — '+pct.toFixed(1)+'%<div class="bar"><i style="width:'+Math.min(100,pct)+'%"></i></div>';
+  });
+  if(left<0)html+='<span class="neg">You are spending more than you make. Biggest lever: the largest category above.</span>';
+  else if(left/income>=0.2)html+='<span class="pos">Solid — you are keeping 20% or more. That is the classic savings target.</span>';
+  else html+='You are in the black. Aim to grow leftover toward 20% of income over time.';
+  out.innerHTML=html;
+}
+</script></body></html>
