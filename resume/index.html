@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Resume Bullet Builder — Total Tech Theory</title>
+<meta name="description" content="Turn plain job duties into strong resume bullet points. Free, no signup, runs in your browser.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0b0f14;color:#e8eef4;padding:24px}main{max-width:720px;margin:auto}h1{font-size:34px}label{display:block;margin:16px 0 6px;color:#9fb4c4}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #2b3a47;background:#111922;color:#e8eef4}button{margin-top:18px;background:#e8eef4;color:#0b0f14;border:0;padding:13px 22px;border-radius:10px;font-weight:700;cursor:pointer}#out{white-space:pre-wrap;background:#111922;border:1px solid #2b3a47;border-radius:10px;padding:16px;margin-top:18px;min-height:80px}.card{border:1px solid #2b3a47;border-radius:14px;padding:20px;margin-top:28px}a{color:#7dd3fc}small{color:#6f8496}</style></head>
+<body><main>
+<h1>Free Resume Bullet Builder</h1>
+<p>Turn a plain duty into a strong resume bullet. No signup. Nothing leaves your browser.</p>
+<label>What did you do? (plain words)</label>
+<input id="duty" placeholder="e.g. helped customers find products">
+<label>Result / number (optional)</label>
+<input id="result" placeholder="e.g. 30+ customers per shift">
+<label>Style</label>
+<select id="style"><option value="0">Customer service</option><option value="1">Hands-on / labour</option><option value="2">Tech / computer</option><option value="3">Sales</option></select>
+<button onclick="build()">Build my bullets</button>
+<div id="out">Your bullets will appear here.</div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('out').innerText)">Copy bullets</button>
+<div class="card">
+<h2>Want the full pack?</h2>
+<p><strong>Resume Template Pack — $19 CAD.</strong> 5 clean templates, 60+ bullet examples by job type, cover letter template, and a checklist. Delivered by email after PayPal payment.</p>
+<p><a href="mailto:totaltechtheory@cyber-wizard.com?subject=Resume%20Template%20Pack%20order">Order by email: totaltechtheory@cyber-wizard.com</a></p>
+<small>Real product, real delivery by email. No fake counters, no countdown timers.</small>
+</div>
+</main>
+<script>
+const verbs=[["Assisted","Supported","Guided"],["Operated","Handled","Completed"],["Configured","Troubleshot","Automated"],["Promoted","Sold","Upsold"]];
+function build(){
+ const duty=document.getElementById('duty').value.trim();
+ const result=document.getElementById('result').value.trim();
+ const s=+document.getElementById('style').value;
+ if(!duty){document.getElementById('out').innerText='Type what you did first.';return;}
+ const clean=duty.replace(/^(i|we)\s+/i,'').replace(/\.$/,'');
+ const lines=verbs[s].map(v=>{let t='• '+v+' — '+clean; if(result)t+=', resulting in '+result; return t+'.';});
+ document.getElementById('out').innerText=lines.join('\n');
+}
+</script></body></html>
