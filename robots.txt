@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://moxbig.github.io/caper-drop/sitemap.xml
