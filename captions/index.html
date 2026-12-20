@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Caption Generator — Total Tech Theory</title>
+<meta name="description" content="Generate a ready-to-post social media caption for your small business. Free, no signup, runs in your browser.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0b0f14;color:#e8eef4;padding:24px}main{max-width:720px;margin:auto}h1{font-size:34px}label{display:block;margin:16px 0 6px;color:#9fb4c4}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #2b3a47;background:#111922;color:#e8eef4}button{margin-top:18px;background:#e8eef4;color:#0b0f14;border:0;padding:13px 22px;border-radius:10px;font-weight:700;cursor:pointer}#out{white-space:pre-wrap;background:#111922;border:1px solid #2b3a47;border-radius:10px;padding:16px;margin-top:18px;min-height:80px}.card{border:1px solid #2b3a47;border-radius:14px;padding:20px;margin-top:28px}a{color:#7dd3fc}small{color:#6f8496}</style></head>
+<body><main>
+<h1>Free Caption Generator</h1>
+<p>Pick your business type and tone, get a ready-to-post caption. No signup. Nothing leaves your browser.</p>
+<label>Business type</label>
+<select id="biz">
+<option value="restaurant">Restaurant / cafe</option>
+<option value="salon">Salon / barber</option>
+<option value="trades">Trades / home services</option>
+<option value="retail">Retail shop</option>
+<option value="fitness">Fitness / gym</option>
+</select>
+<label>Tone</label>
+<select id="tone">
+<option value="friendly">Friendly</option>
+<option value="bold">Bold</option>
+<option value="helpful">Helpful / tip</option>
+</select>
+<label>Your offer or topic (optional)</label>
+<input id="topic" placeholder="e.g. weekend brunch, fresh cuts, furnace tune-ups">
+<button onclick="generate()">Generate caption</button>
+<button onclick="generate()">Another one</button>
+<div id="out">Your caption will appear here.</div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('out').innerText)">Copy caption</button>
+<div class="card">
+<h2>Want a full month done for you?</h2>
+<p><strong>Social Media Content Kit — $24 CAD.</strong> 30-day content calendar (idea + hook + call to action daily) plus 50 caption templates for small local businesses. Delivered by email after PayPal payment.</p>
+<p><a href="mailto:totaltechtheory@cyber-wizard.com?subject=Social%20Media%20Content%20Kit%20order">Order by email: totaltechtheory@cyber-wizard.com</a></p>
+<small>Real product, real delivery by email. No fake counters, no countdown timers.</small>
+</div>
+</main>
+<script>
+const T={
+restaurant:{friendly:["Fresh, local, and made with care — {topic} is on today. Come hungry, leave happy. Message us to reserve your table!","Your neighbourhood table is waiting. {topic}, served with a smile. Tag who you're bringing!"],
+bold:["Stop scrolling. Start eating. {topic} — today only, while it lasts. Walk in or message to order.","This is your sign to skip cooking tonight. {topic} is calling."],
+helpful:["Quick tip: book ahead on weekends — {topic} fills fast. Message us and we'll hold your table.","Did you know? {topic} tastes best fresh. Here's when to come: lunch or before 6pm."]},
+salon:{friendly:["Fresh chair, fresh confidence. {topic} appointments open this week — message us to book yours!","You deserve to feel good in the mirror. {topic}, done right, close to home."],
+bold:["Bad hair day? Not on our watch. {topic} — book now, thank yourself later.","New look loading... {topic} spots are limited this week. DM to claim yours."],
+helpful:["Pro tip: book your next {topic} before you leave the chair — your future self says thanks.","How often should you refresh {topic}? Honest answer: every 4-6 weeks for most people."]},
+trades:{friendly:["Local, honest, and on time. {topic} done right — message us for a free quote.","Neighbours helping neighbours: {topic} with upfront pricing, no surprises."],
+bold:["That problem won't fix itself. {topic} — call the pros and get it handled today.","Cheap fixes cost more later. {topic} done once, done right."],
+helpful:["Homeowner tip: check {topic} before the season changes — small fix now beats a big bill later.","3 signs you need {topic} sooner than you think. Save this post, thank us later."]},
+retail:{friendly:["New on the shelf and ready for you: {topic}. Come say hi and see it in person!","Shop local, feel good. {topic} just landed — message us to hold yours."],
+bold:["When it's gone, it's gone. {topic} — grab yours before someone else does.","Your cart called. It wants {topic}. In store today."],
+helpful:["Shopping tip: {topic} sells out fast on weekends. Weekday mornings = best selection.","Not sure which {topic} fits you? Come in — we'll help you pick, no pressure."]},
+fitness:{friendly:["Stronger together. {topic} sessions open this week — first visit is on us to try.","Your goals, our coaching. {topic} for every level. Message us to start."],
+bold:["Excuses don't burn calories. {topic} — show up today.","One workout from a better mood. {topic}, let's go."],
+helpful:["Form tip: slow down {topic} and feel every rep. Quality beats quantity.","Rest days build muscle too. Schedule {topic} 3x/week and recover in between."]}
+};
+function generate(){
+ const biz=document.getElementById('biz').value;
+ const tone=document.getElementById('tone').value;
+ const topic=document.getElementById('topic').value.trim()||'what we do best';
+ const list=T[biz][tone];
+ const pick=list[Math.floor(Math.random()*list.length)];
+ document.getElementById('out').innerText=pick.replace(/\{topic\}/g,topic);
+}
+</script></body></html>
