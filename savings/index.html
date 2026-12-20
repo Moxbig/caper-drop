@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Savings Goal Calculator — Total Tech Theory</title>
+<meta name="description" content="Work out how long a savings goal takes at your monthly amount. Free, no signup, runs in your browser.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0b0f14;color:#e8eef4;padding:24px}main{max-width:720px;margin:auto}h1{font-size:34px}label{display:block;margin:16px 0 6px;color:#9fb4c4}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #2b3a47;background:#111922;color:#e8eef4}button{margin-top:18px;background:#e8eef4;color:#0b0f14;border:0;padding:13px 22px;border-radius:10px;font-weight:700;cursor:pointer}#out{white-space:pre-wrap;background:#111922;border:1px solid #2b3a47;border-radius:10px;padding:16px;margin-top:18px;min-height:80px;line-height:1.55}.card{border:1px solid #2b3a47;border-radius:14px;padding:20px;margin-top:28px}a{color:#7dd3fc}small{color:#6f8496}</style><link rel="canonical" href="https://moxbig.github.io/caper-drop/savings/">
+<meta property="og:title" content="Free Savings Goal Calculator — Total Tech Theory">
+<meta property="og:description" content="Work out how long a savings goal takes at your monthly amount. Free, no signup, runs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://moxbig.github.io/caper-drop/savings/">
+</head>
+<body><main>
+<h1>Free Savings Goal Calculator</h1>
+<p>See how long a savings goal takes, in plain numbers. No signup. Nothing leaves your browser. No interest assumed — just your deposits.</p>
+<label>Goal amount ($ CAD)</label><input id="goal" type="number" min="0" placeholder="e.g. 1000">
+<label>Already saved ($ CAD)</label><input id="saved" type="number" min="0" placeholder="e.g. 100">
+<label>You can save per month ($ CAD)</label><input id="monthly" type="number" min="0" placeholder="e.g. 75">
+<button onclick="calc()">Calculate</button>
+<div id="out">Your plan will appear here.</div>
+<div class="card"><h2>Want the full pack?</h2><p><strong>Budget Tracker — $19 CAD.</strong> A monthly spreadsheet with formulas and a sample month, setup instructions, and a printable worksheet. Delivered by email after PayPal payment is verified.</p><p><a href="mailto:totaltechtheory@cyber-wizard.com?subject=Order:%20Budget%20Tracker%20($19%20CAD)">Order by email</a> · <a href="../shop/">See the shop</a></p></div>
+<p><small><a href="../links/">All free tools</a> · <a href="../shop/">Shop</a></small></p>
+</main>
+<script>function calc(){var goal=parseFloat(document.getElementById('goal').value)||0,saved=parseFloat(document.getElementById('saved').value)||0,m=parseFloat(document.getElementById('monthly').value)||0,out=document.getElementById('out');
+if(goal<=0){out.innerText='Enter a goal amount above $0.';return}
+var left=Math.max(goal-saved,0);
+if(left===0){out.innerText='Goal already reached: you have saved $'+saved.toFixed(2)+' CAD of $'+goal.toFixed(2)+' CAD.';return}
+if(m<=0){out.innerText='You still need $'+left.toFixed(2)+' CAD. Enter a monthly amount above $0 to see how long it takes.';return}
+var months=Math.ceil(left/m),weekly=m*12/52;
+out.innerText='Still to save: $'+left.toFixed(2)+' CAD\nAt $'+m.toFixed(2)+' CAD/month: about '+months+' month'+(months===1?'':'s')+'\nThat is roughly $'+weekly.toFixed(2)+' CAD per week.\n\nSmaller, steady deposits beat waiting for a big lump sum.'}</script>
+</body></html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free 7-Day Post Idea Generator — Total Tech Theory</title>
+<meta name="description" content="Get seven social post ideas for your small business, one per day. Free, no signup, runs in your browser.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0b0f14;color:#e8eef4;padding:24px}main{max-width:720px;margin:auto}h1{font-size:34px}label{display:block;margin:16px 0 6px;color:#9fb4c4}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #2b3a47;background:#111922;color:#e8eef4}button{margin-top:18px;background:#e8eef4;color:#0b0f14;border:0;padding:13px 22px;border-radius:10px;font-weight:700;cursor:pointer}#out{white-space:pre-wrap;background:#111922;border:1px solid #2b3a47;border-radius:10px;padding:16px;margin-top:18px;min-height:80px;line-height:1.55}.card{border:1px solid #2b3a47;border-radius:14px;padding:20px;margin-top:28px}a{color:#7dd3fc}small{color:#6f8496}</style><link rel="canonical" href="https://moxbig.github.io/caper-drop/post-ideas/">
+<meta property="og:title" content="Free 7-Day Post Idea Generator — Total Tech Theory">
+<meta property="og:description" content="Get seven social post ideas for your small business, one per day. Free, no signup, runs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://moxbig.github.io/caper-drop/post-ideas/">
+</head>
+<body><main>
+<h1>Free 7-Day Post Idea Generator</h1>
+<p>Seven post ideas for your small business, one per day. No signup. Nothing leaves your browser.</p>
+<label>Business type</label><select id="biz"><option>restaurant</option><option>salon</option><option>trades</option><option>retail shop</option><option>fitness</option><option>other small business</option></select>
+<label>City / area (optional)</label><input id="city" placeholder="e.g. Winnipeg">
+<label>This week's focus (optional)</label><input id="focus" placeholder="e.g. weekend special">
+<button onclick="gen()">Generate 7 ideas</button>
+<div id="out">Your 7 ideas will appear here.</div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('out').innerText)">Copy ideas</button>
+<div class="card"><h2>Want the full pack?</h2><p><strong>Social Media Content Kit — $24 CAD.</strong> A 30-day content calendar, 50 caption templates, and setup instructions. Delivered by email after PayPal payment is verified.</p><p><a href="mailto:totaltechtheory@cyber-wizard.com?subject=Order:%20Social%20Media%20Content%20Kit%20($24%20CAD)">Order by email</a> · <a href="../shop/">See the shop</a></p></div>
+<p><small><a href="../links/">All free tools</a> · <a href="../shop/">Shop</a></small></p>
+</main>
+<script>var ideas=[['Monday','Show the work','Post a behind-the-scenes photo of real work happening today. Say what it is and who it helps.'],['Tuesday','Answer one question','Pick the question customers ask most and answer it in plain words.'],['Wednesday','Before / after','Show a real before-and-after, or a finished result, with one line on what changed.'],['Thursday','Meet the person','Introduce yourself or a team member. One photo, two honest sentences.'],['Friday','This week only','Post this week\'s offer, opening, or availability — only if it is real and current.'],['Saturday','Customer proof','Share a real review or kind message, with permission. No invented quotes.'],['Sunday','Plan the week','Post hours, booking info, or what is coming next week so people can plan.']];
+function gen(){var biz=document.getElementById('biz').value,city=document.getElementById('city').value.trim(),focus=document.getElementById('focus').value.trim();
+var head='7 post ideas for your '+biz+(city?' in '+city:'')+(focus?' — focus: '+focus:'')+':';
+document.getElementById('out').innerText=head+'\n\n'+ideas.map(function(x){return x[0]+' — '+x[1]+': '+x[2]}).join('\n\n')}</script>
+</body></html>
