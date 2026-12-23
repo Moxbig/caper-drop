@@ -112,7 +112,7 @@ details{border-bottom:1px solid #d5dee8;padding:10px 0}summary{cursor:pointer;fo
 <section id="withdraw"><div class="card"><h2>Withdraw (demo — not connected)</h2>
 <p class="lose mono">Status: DEMO / NOT CONNECTED — no FaucetPay backend, no real payouts.</p>
 <div id="jackpotHold" class="card" style="display:none;border:2px solid #f7931a;background:#fff8ec">
-<h3>🔒 Jackpot verification hold — 72 hours</h3>
+<h3>🔒 Jackpot verification hold — 7 days</h3>
 <p class="mono" id="jackpotHoldText"></p>
 <p class="mono" id="jackpotHoldCountdown"></p>
 <p class="small">This hold applies to jackpot winnings only. Your non-jackpot balance is not subject to this hold. In this demo, withdrawals are not connected at all, so nothing can be sent either way.</p></div>
@@ -153,7 +153,7 @@ details{border-bottom:1px solid #d5dee8;padding:10px 0}summary{cursor:pointer;fo
 <details><summary>How often can I free-roll?</summary><p>Once every 60 minutes in the demo. The countdown is saved in your browser.</p></details>
 <details><summary>What are Reward Points (RP)?</summary><p>Play points earned on free rolls (+2 per roll). Spend them on 24-hour boosts or demo lottery tickets. They have no cash value here.</p></details>
 <details><summary>Are the sports odds real?</summary><p>No. Events and odds are samples for testing the bet slip. No real-money betting happens on this page.</p></details>
-<details><summary>Why is there a 72-hour hold after a jackpot win?</summary><p>Jackpot winnings (rolling 10000 for 75,000 sats) are held for verification for 72 hours after the win before they can be withdrawn. The Withdraw page shows the exact unlock date/time and a live countdown, and the withdraw button stays blocked until the 72 hours pass. The hold applies to jackpot winnings only — your non-jackpot balance is not subject to this hold. In this demo it is play sats only and withdrawals are not connected.</p></details>
+<details><summary>Why is there a 7-day hold after a jackpot win?</summary><p>Jackpot winnings (rolling 10000 for 75,000 sats) are held for verification for 7 days after the win before they can be withdrawn. The Withdraw page shows the exact unlock date/time and a live countdown, and the withdraw button stays blocked until the 7 days pass. The hold applies to jackpot winnings only — your non-jackpot balance is not subject to this hold. In this demo it is play sats only and withdrawals are not connected.</p></details>
 <details><summary>What would real payouts require?</summary><p>A funded payout account, a deployed backend that holds keys server-side (never in the page), real captcha/abuse controls, and legal/gambling review for Canada/Manitoba before any real money.</p></details>
 <details><summary>Should I deposit anything?</summary><p>No. Do not deposit anything — there is no deposit feature and no real balance.</p></details>
 </div></section>
@@ -184,8 +184,8 @@ document.querySelectorAll("nav button[data-tab]").forEach(b=>b.onclick=()=>{
  $("menuPanel").classList.remove("open");$("menuBtn").setAttribute("aria-expanded","false");});
 $("menuBtn").onclick=e=>{e.stopPropagation();const open=$("menuPanel").classList.toggle("open");$("menuBtn").setAttribute("aria-expanded",String(open));};
 document.addEventListener("click",e=>{if(!$("menuPanel").contains(e.target)){$("menuPanel").classList.remove("open");$("menuBtn").setAttribute("aria-expanded","false");}});
-// 72-hour jackpot withdrawal hold (verification)
-const JACKPOT_HOLD_MS=72*3600000;
+// 7-day jackpot withdrawal hold (verification)
+const JACKPOT_HOLD_MS=7*24*3600000;
 function jackpotUnlockAt(){return S.jackpotWinAt?S.jackpotWinAt+JACKPOT_HOLD_MS:0;}
 function jackpotHoldActive(){return !!S.jackpotWinAt&&Date.now()<jackpotUnlockAt();}
 function renderJackpotHold(){const box=$("jackpotHold");if(!box)return;const btn=$("wdBtn");
@@ -210,7 +210,7 @@ $("rollBtn").onclick=()=>{if(Date.now()<S.lastRoll+3600000)return;
  $("rollBtn").disabled=true;let n=0;const iv=setInterval(()=>{$("rollDisplay").textContent=String(Math.floor(Math.random()*10001)).padStart(5,"0");if(++n>18){clearInterval(iv);
   const r=Math.floor(Math.random()*10001);$("rollDisplay").textContent=String(r).padStart(5,"0");
   const pay=payoutFor(r)*boostMult();S.bal+=pay;if(r===10000){S.jackpotWinAt=Date.now();S.jackpotHeldSats=pay;}S.rp+=2+extraRP();S.lastRoll=Date.now();S.lastRollVal=r;save();newCaptcha();render();
-  $("rollMsg").textContent=`Rolled ${r} — won ${fmt(pay)} play sats +${2+extraRP()} RP (demo).`+(r===10000?` JACKPOT — 72-hour verification hold: jackpot winnings unlock ${new Date(jackpotUnlockAt()).toLocaleString("en-CA")}. See Withdraw page.`:"");$("rollMsg").className="mono win";}},60);};
+  $("rollMsg").textContent=`Rolled ${r} — won ${fmt(pay)} play sats +${2+extraRP()} RP (demo).`+(r===10000?` JACKPOT — 7-day verification hold: jackpot winnings unlock ${new Date(jackpotUnlockAt()).toLocaleString("en-CA")}. See Withdraw page.`:"");$("rollMsg").className="mono win";}},60);};
 // multiply
 function thresholds(){const m=parseFloat($("mult").value);const chance=Math.min(95,95/m); // at 2.00x: HI >5250, LO <4750
  const span=Math.round(chance*100);return{m,chance,hi:10000-span,lo:span};}
@@ -238,7 +238,7 @@ function renderBoosts(){$("boosts").innerHTML=BOOSTS.map(([k,name,cost])=>{const
 setInterval(()=>{renderBoosts();renderLottery();},30000);
 // referrals / withdraw
 $("copyRef").onclick=async()=>{try{await navigator.clipboard.writeText($("refLink").value);$("refMsg").textContent="Copied.";}catch(e){$("refLink").select();$("refMsg").textContent="Select and copy manually.";}};
-$("wdBtn").onclick=()=>{if(jackpotHoldActive()){$("wdMsg").textContent=`Blocked: jackpot verification hold — jackpot winnings unlock ${new Date(jackpotUnlockAt()).toLocaleString("en-CA")} (72 hours after the jackpot win). Non-jackpot balance is not held, but demo withdrawals are not connected.`;$("wdMsg").className="mono lose";return;}$("wdMsg").textContent="Demo only — withdrawal NOT sent. No backend connected, no real BTC paid.";$("wdMsg").className="mono lose";};
+$("wdBtn").onclick=()=>{if(jackpotHoldActive()){$("wdMsg").textContent=`Blocked: jackpot verification hold — jackpot winnings unlock ${new Date(jackpotUnlockAt()).toLocaleString("en-CA")} (7 days after the jackpot win). Non-jackpot balance is not held, but demo withdrawals are not connected.`;$("wdMsg").className="mono lose";return;}$("wdMsg").textContent="Demo only — withdrawal NOT sent. No backend connected, no real BTC paid.";$("wdMsg").className="mono lose";};
 // provably fair modal
 async function sha256(text){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
  return [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,"0")).join("");}
