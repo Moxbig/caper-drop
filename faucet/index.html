@@ -33,11 +33,30 @@ section{display:none}section.active{display:block}
 .modal{display:none;position:fixed;inset:0;background:#1b4f7288;z-index:20}.modal.open{display:block}
 .modalbox{background:#fff;border:1px solid #d5dee8;border-top:4px solid #f7931a;border-radius:6px;max-width:640px;margin:8vh auto;padding:20px;word-break:break-all;box-shadow:0 8px 30px #0004}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}
+.dropdown{position:relative}.menu{display:none;position:absolute;left:0;top:calc(100% + 6px);background:#fff;border:1px solid #c9d6e3;border-top:3px solid #f7931a;border-radius:6px;box-shadow:0 8px 24px #0004;min-width:230px;padding:6px;z-index:30}
+.menu.open{display:block}.menu button{display:block;width:100%;text-align:left;background:#fff;color:#1b4f72;border:0;border-radius:4px;padding:10px 12px;font-weight:700;cursor:pointer}
+.menu button:hover{background:#eef2f7;color:#e67e00}.menu .menuhead{font-size:12px;letter-spacing:1px;color:#5d6d7e;padding:8px 12px 2px;font-weight:900}
+.odds{background:#fff;border:1px solid #2e6da4;color:#1b4f72;border-radius:5px;padding:9px 12px;font-weight:900;cursor:pointer;font-family:ui-monospace,Menlo,Consolas,monospace}
+.odds:hover{border-color:#f7931a;color:#e67e00}.odds.selected{background:#f7931a;border-color:#d97c06;color:#fff}
+.badge{display:inline-block;background:#2e6da4;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:900}
+details{border-bottom:1px solid #d5dee8;padding:10px 0}summary{cursor:pointer;font-weight:700;color:#1b4f72}
+.big{font-size:30px;color:#e67e00}
 @media(max-width:640px){.roll{font-size:42px}.pill{margin-left:0;width:100%;text-align:center}.brand{width:100%}}
 </style></head><body>
 <header><nav>
 <div class="brand">₿ Classic<span>Faucet</span></div>
+<div class="dropdown"><button id="menuBtn" aria-haspopup="true" aria-expanded="false">☰ MENU ▾</button>
+<div class="menu" id="menuPanel" role="menu">
+<div class="menuhead">ACCOUNT</div>
+<button data-tab="roll">₿ Free BTC</button><button data-tab="multiply">✕ Multiply</button>
+<button data-tab="betting">⚽ Betting</button><button data-tab="lottery">🎟 Lottery</button>
+<button data-tab="rewards">★ Rewards</button><button data-tab="referrals">👥 Referrals</button>
+<button data-tab="withdraw">⇪ Withdraw</button>
+<div class="menuhead">INFO</div>
+<button data-tab="stats">📊 Stats</button><button data-tab="faq">? FAQ</button>
+</div></div>
 <button data-tab="roll" class="active">FREE ROLL</button><button data-tab="multiply">MULTIPLY</button>
+<button data-tab="betting">BETTING</button><button data-tab="lottery">LOTTERY</button>
 <button data-tab="rewards">REWARDS</button><button data-tab="referrals">REFERRALS</button><button data-tab="withdraw">WITHDRAW</button>
 <div class="pill mono"><b id="bal">0</b> sats · <span id="rp">0</span> RP</div>
 </nav></header>
@@ -71,8 +90,16 @@ section{display:none}section.active{display:block}
 <div class="row"><button class="btn" id="betHi">BET HI</button><button class="btn mag" id="betLo">BET LO</button></div>
 </div><div class="card"><h2>History</h2><table class="mono"><thead><tr><th>Roll</th><th>Bet</th><th>Mult</th><th>Profit/Loss</th></tr></thead><tbody id="history"></tbody></table></div></section>
 
-<section id="rewards"><div class="card"><h2>Rewards — RP Boost Shop (demo)</h2>
-<p class="small">Boosts last 24 hours. Countdowns shown when active.</p><div class="grid" id="boosts"></div></div></section>
+<section id="rewards"><div class="card"><h2>Rewards — Reward Points (demo)</h2>
+<p>Your RP balance: <b class="mono big" id="rpBig">0</b> <span class="badge">RP</span></p>
+<p class="small">Reward Points are play points in this demo — they have no cash value. Spend them on 24-hour boosts below, or on lottery tickets.</p>
+<h3>How you earn RP</h3><table class="mono"><tr><th>Action</th><th>RP earned</th></tr>
+<tr><td>Free roll (hourly)</td><td>+2 RP</td></tr>
+<tr><td>Free roll with Extra RP boost active</td><td>+7 RP total</td></tr>
+<tr><td>Referral rolls (demo placeholder)</td><td>—</td></tr></table></div>
+<div class="card"><h2>RP Boost Shop</h2>
+<p class="small">Boosts last 24 hours from activation. Active boosts show a live countdown. Only the highest free-roll boost applies.</p>
+<div class="grid" id="boosts"></div><p class="mono" id="boostMsg"></p></div></section>
 
 <section id="referrals"><div class="card"><h2>Referrals (demo)</h2>
 <label>Your referral link</label><input id="refLink" readonly>
@@ -88,6 +115,42 @@ section{display:none}section.active{display:block}
 <label>Amount (play sats)</label><input id="wdAmt" type="number" min="1">
 <button class="btn" id="wdBtn">Request Withdrawal</button><p class="mono" id="wdMsg"></p>
 <p class="small">This form never sends real BTC in demo mode. Real payouts require a funded backend — see README.</p></div></section>
+<section id="betting"><div class="card"><h2>Sports Betting <span class="badge">DEMO</span></h2>
+<p class="lose"><b>Sample events and sample odds only — no real-money betting.</b> Stakes and payouts are play satoshis. Events below are illustrative fixtures, not a live odds feed.</p>
+<div id="events"></div></div>
+<div class="card"><h2>Bet slip</h2><p class="mono" id="slipPick">No selection yet — tap an odds button above.</p>
+<label>Stake (play sats)</label><input id="slipStake" type="number" value="10" min="1">
+<p class="mono">Potential payout: <b id="slipPayout">—</b> play sats (stake included)</p>
+<button class="btn" id="placeSportBet">Place demo bet</button><p class="mono" id="sportMsg"></p></div>
+<div class="card"><h2>My bets (demo)</h2><table class="mono"><thead><tr><th>Event</th><th>Pick</th><th>Odds</th><th>Stake</th><th>To win</th><th>Status</th><th></th></tr></thead>
+<tbody id="myBets"></tbody></table>
+<p class="small">“Simulate result” settles a demo bet at random weighted by its odds — it is not a real match result.</p></div></section>
+
+<section id="lottery"><div class="card"><h2>Lottery <span class="badge">DEMO</span></h2>
+<p class="lose"><b>Demo only — prize pool is play satoshis, no real BTC.</b></p>
+<p>Prize pool: <b class="mono big" id="lotPool">0</b> play sats</p>
+<p class="mono blue" id="lotCountdown"></p>
+<p class="mono">Your tickets: <b id="lotMine">0</b></p>
+<div class="row"><button class="btn blue" id="buyTicketRP">Buy ticket — 10 RP</button>
+<button class="btn blue" id="buyTicketSats">Buy ticket — 5 play sats</button></div>
+<p class="mono" id="lotMsg"></p>
+<h3>Your ticket numbers</h3><p class="mono" id="lotNumbers">None yet.</p>
+<button class="btn" id="demoDraw">Run demo draw now</button>
+<p class="small">Each ticket is a random number 00000–99999. Exact match with the drawn number wins the pool in this demo; otherwise the pool keeps growing. Real lottery rules, licensing, and payouts would need a real backend and legal review.</p>
+</div></section>
+
+<section id="stats"><div class="card"><h2>Stats (demo, this browser)</h2>
+<table class="mono"><tbody id="statsBody"></tbody></table>
+<p class="small">Stored only in your browser (localStorage). Clearing site data resets the demo.</p></div></section>
+
+<section id="faq"><div class="card"><h2>FAQ</h2>
+<details><summary>Is this real Bitcoin?</summary><p>No. This is a demo with play satoshis. No real BTC is earned, deposited, or paid out, and withdrawals are not connected.</p></details>
+<details><summary>How often can I free-roll?</summary><p>Once every 60 minutes in the demo. The countdown is saved in your browser.</p></details>
+<details><summary>What are Reward Points (RP)?</summary><p>Play points earned on free rolls (+2 per roll). Spend them on 24-hour boosts or demo lottery tickets. They have no cash value here.</p></details>
+<details><summary>Are the sports odds real?</summary><p>No. Events and odds are samples for testing the bet slip. No real-money betting happens on this page.</p></details>
+<details><summary>What would real payouts require?</summary><p>A funded payout account, a deployed backend that holds keys server-side (never in the page), real captcha/abuse controls, and legal/gambling review for Canada/Manitoba before any real money.</p></details>
+<details><summary>Should I deposit anything?</summary><p>No. Do not deposit anything — there is no deposit feature and no real balance.</p></details>
+</div></section>
 </main>
 
 <div class="modal" id="fairModal"><div class="modalbox"><h2>Provably Fair (demo stub)</h2>
@@ -101,15 +164,20 @@ section{display:none}section.active{display:block}
 "use strict";
 const $=id=>document.getElementById(id);
 const KEY="neonFaucetDemoV1";
-let S=JSON.parse(localStorage.getItem(KEY)||"null")||{bal:100,rp:0,lastRoll:0,history:[],boosts:{},uid:"u"+Math.random().toString(36).slice(2,9),clientSeed:Math.random().toString(36).slice(2,12),lastRollVal:null};
+let S=JSON.parse(localStorage.getItem(KEY)||"null")||{bal:100,rp:0,lastRoll:0,history:[],boosts:{},sportsBets:[],lotTickets:[],lotPool:10000,uid:"u"+Math.random().toString(36).slice(2,9),clientSeed:Math.random().toString(36).slice(2,12),lastRollVal:null};
+S.sportsBets=S.sportsBets||[];S.lotTickets=S.lotTickets||[];if(typeof S.lotPool!=="number")S.lotPool=10000;S.boosts=S.boosts||{};S.history=S.history||[];
 function save(){localStorage.setItem(KEY,JSON.stringify(S))}
 function fmt(n){return Number(n).toLocaleString("en-CA")}
 function render(){$("bal").textContent=fmt(S.bal);$("rp").textContent=fmt(S.rp);
  $("history").innerHTML=S.history.slice(0,20).map(h=>`<tr><td>${h.roll}</td><td>${fmt(h.bet)}</td><td>${h.mult.toFixed(2)}x</td><td class="${h.profit>=0?'win':'lose'}">${h.profit>=0?'+':''}${fmt(h.profit)}</td></tr>`).join("")||'<tr><td colspan="4" class="small">No bets yet.</td></tr>';
- $("refLink").value=location.origin+location.pathname+"?r="+S.uid;renderBoosts();tickTimer();updateMult();}
+ $("refLink").value=location.origin+location.pathname+"?r="+S.uid;$("rpBig").textContent=fmt(S.rp);
+ renderBoosts();renderMyBets();renderLottery();renderStats();tickTimer();updateMult();}
 document.querySelectorAll("nav button[data-tab]").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");
- document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));$(b.dataset.tab).classList.add("active");});
+ document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));$(b.dataset.tab).classList.add("active");
+ $("menuPanel").classList.remove("open");$("menuBtn").setAttribute("aria-expanded","false");});
+$("menuBtn").onclick=e=>{e.stopPropagation();const open=$("menuPanel").classList.toggle("open");$("menuBtn").setAttribute("aria-expanded",String(open));};
+document.addEventListener("click",e=>{if(!$("menuPanel").contains(e.target)){$("menuPanel").classList.remove("open");$("menuBtn").setAttribute("aria-expanded","false");}});
 // captcha placeholder
 let capA=0;function newCaptcha(){const a=1+Math.floor(Math.random()*9),b=1+Math.floor(Math.random()*9);capA=a+b;$("captchaQ").textContent=`${a} + ${b} = ?`;$("captchaA").value="";}
 function payoutFor(r){if(r===10000)return 200000;if(r>=9998)return 20000;if(r>=9994)return 2000;if(r>=9986)return 200;if(r>=9886)return 20;return 2;}
@@ -145,11 +213,11 @@ $("betHi").onclick=()=>placeBet("hi");$("betLo").onclick=()=>placeBet("lo");
 // boosts
 const BOOSTS=[["b100","+100% FREE ROLL",100],["b500","+500% FREE ROLL",500],["b1000","+1000% FREE ROLL",1000],["rp","Extra RP per roll (+5)",150]];
 function renderBoosts(){$("boosts").innerHTML=BOOSTS.map(([k,name,cost])=>{const until=S.boosts[k]||0;const active=until>Date.now();
- const left=active?Math.ceil((until-Date.now())/3600000)+"h left":"";
+ const ms=until-Date.now();const left=active?Math.floor(ms/3600000)+"h "+String(Math.floor(ms%3600000/60000)).padStart(2,"0")+"m left":"";
  return `<div class="card"><h3>${name}</h3><p class="mono">${cost} RP · 24h</p><p class="mono blue">${active?"ACTIVE · "+left:""}</p><button class="btn blue" data-boost="${k}" ${active?"disabled":""}>Activate</button></div>`;}).join("");
  document.querySelectorAll("[data-boost]").forEach(b=>b.onclick=()=>{const item=BOOSTS.find(x=>x[0]===b.dataset.boost);
-  if(S.rp<item[2]){alert("Not enough RP (demo).");return;}S.rp-=item[2];S.boosts[item[0]]=Date.now()+86400000;save();render();});}
-setInterval(renderBoosts,60000);
+  if(S.rp<item[2]){$("boostMsg").textContent="Not enough RP (demo).";$("boostMsg").className="mono lose";return;}S.rp-=item[2];S.boosts[item[0]]=Date.now()+86400000;save();render();$("boostMsg").textContent=item[1]+" active for 24 hours (demo).";$("boostMsg").className="mono win";});}
+setInterval(()=>{renderBoosts();renderLottery();},30000);
 // referrals / withdraw
 $("copyRef").onclick=async()=>{try{await navigator.clipboard.writeText($("refLink").value);$("refMsg").textContent="Copied.";}catch(e){$("refLink").select();$("refMsg").textContent="Select and copy manually.";}};
 $("wdBtn").onclick=()=>{$("wdMsg").textContent="Demo only — withdrawal NOT sent. No backend connected, no real BTC paid.";$("wdMsg").className="mono lose";};
@@ -159,5 +227,67 @@ async function sha256(text){const buf=await crypto.subtle.digest("SHA-256",new T
 $("fairBtn").onclick=async()=>{$("fairModal").classList.add("open");$("clientSeed").textContent=S.clientSeed;
  $("serverHash").textContent=await sha256("demo-server-seed-"+S.clientSeed);$("fairRoll").textContent=S.lastRollVal??"—";};
 $("closeFair").onclick=()=>$("fairModal").classList.remove("open");
+// ---- Sports betting (demo, sample odds) ----
+const HOUR=3600000;
+const EVENTS=[
+ {id:"e1",sport:"Soccer",when:Date.now()+5*HOUR,home:"Winnipeg Sample FC",away:"Toronto Sample United",odds:[2.10,3.20,3.40],labels:["Home","Draw","Away"]},
+ {id:"e2",sport:"Hockey",when:Date.now()+9*HOUR,home:"Northern Sample Jets",away:"Prairie Sample Kings",odds:[1.85,4.10,3.60],labels:["Home","Draw","Away"]},
+ {id:"e3",sport:"Basketball",when:Date.now()+26*HOUR,home:"Sample Raptors North",away:"Sample Lakers West",odds:[1.95,2.05],labels:["Home","Away"]},
+ {id:"e4",sport:"Football",when:Date.now()+50*HOUR,home:"Sample Blue Bombers",away:"Sample Tiger-Cats",odds:[1.75,2.25],labels:["Home","Away"]},
+ {id:"e5",sport:"Tennis",when:Date.now()+74*HOUR,home:"A. Sample",away:"B. Example",odds:[1.60,2.50],labels:["Player 1","Player 2"]}];
+let slip=null;
+function renderEvents(){$("events").innerHTML=EVENTS.map(ev=>`<div class="card"><span class="badge">${ev.sport}</span>
+ <p class="mono small">${new Date(ev.when).toLocaleString("en-CA")} · sample fixture</p>
+ <h3>${ev.home} vs ${ev.away}</h3><div class="row">${ev.odds.map((o,i)=>
+ `<button class="odds" data-ev="${ev.id}" data-i="${i}">${ev.labels[i]}<br>${o.toFixed(2)}</button>`).join("")}</div></div>`).join("");
+ document.querySelectorAll(".odds").forEach(b=>b.onclick=()=>{const ev=EVENTS.find(x=>x.id===b.dataset.ev);const i=Number(b.dataset.i);
+  slip={event:ev.home+" vs "+ev.away,pick:ev.labels[i],odds:ev.odds[i]};
+  document.querySelectorAll(".odds").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");
+  $("slipPick").textContent=`${slip.event} — ${slip.pick} @ ${slip.odds.toFixed(2)} (sample odds, demo)`;updateSlip();});}
+function updateSlip(){const stake=parseInt($("slipStake").value,10)||0;
+ $("slipPayout").textContent=slip&&stake>0?fmt(Math.floor(stake*slip.odds)):"—";}
+$("slipStake").oninput=updateSlip;
+$("placeSportBet").onclick=()=>{const stake=parseInt($("slipStake").value,10)||0;
+ if(!slip){$("sportMsg").textContent="Pick an odds button first.";$("sportMsg").className="mono lose";return;}
+ if(stake<1||stake>S.bal){$("sportMsg").textContent="Invalid stake or insufficient play balance.";$("sportMsg").className="mono lose";return;}
+ S.bal-=stake;S.sportsBets.unshift({event:slip.event,pick:slip.pick,odds:slip.odds,stake,status:"OPEN"});
+ save();render();$("sportMsg").textContent=`Demo bet placed: ${fmt(stake)} play sats on ${slip.pick} @ ${slip.odds.toFixed(2)}. No real money.`;$("sportMsg").className="mono win";};
+function renderMyBets(){$("myBets").innerHTML=S.sportsBets.slice(0,20).map((b,i)=>`<tr><td>${b.event}</td><td>${b.pick}</td>
+ <td>${b.odds.toFixed(2)}</td><td>${fmt(b.stake)}</td><td>${fmt(Math.floor(b.stake*b.odds))}</td>
+ <td class="${b.status==="WON"?"win":b.status==="LOST"?"lose":""}">${b.status}</td>
+ <td>${b.status==="OPEN"?`<button class="btn blue" data-settle="${i}">Simulate result</button>`:""}</td></tr>`).join("")
+ ||'<tr><td colspan="7" class="small">No demo bets yet.</td></tr>';
+ document.querySelectorAll("[data-settle]").forEach(btn=>btn.onclick=()=>{const b=S.sportsBets[Number(btn.dataset.settle)];
+  if(!b||b.status!=="OPEN")return;const won=Math.random()<1/b.odds;b.status=won?"WON":"LOST";
+  if(won)S.bal+=Math.floor(b.stake*b.odds);save();render();
+  $("sportMsg").textContent=won?`Simulated result: WON ${fmt(Math.floor(b.stake*b.odds))} play sats (demo).`:"Simulated result: LOST (demo).";
+  $("sportMsg").className="mono "+(won?"win":"lose");});}
+// ---- Lottery (demo) ----
+function nextDraw(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+((7-d.getDay())%7||7));return d;}
+function renderLottery(){$("lotPool").textContent=fmt(S.lotPool);$("lotMine").textContent=fmt(S.lotTickets.length);
+ $("lotNumbers").textContent=S.lotTickets.length?S.lotTickets.map(n=>String(n).padStart(5,"0")).join("  "):"None yet.";
+ const ms=nextDraw()-Date.now();const dd=Math.floor(ms/86400000),hh=Math.floor(ms%86400000/3600000),mm=Math.floor(ms%3600000/60000);
+ $("lotCountdown").textContent=`Next scheduled demo draw in ${dd}d ${hh}h ${mm}m (${nextDraw().toLocaleDateString("en-CA")}) — or run a demo draw now below.`;}
+function buyTicket(cost,cur){if(cur==="rp"&&S.rp<cost){$("lotMsg").textContent="Not enough RP (demo).";$("lotMsg").className="mono lose";return;}
+ if(cur==="sats"&&S.bal<cost){$("lotMsg").textContent="Not enough play sats (demo).";$("lotMsg").className="mono lose";return;}
+ if(cur==="rp")S.rp-=cost;else S.bal-=cost;const n=Math.floor(Math.random()*100000);S.lotTickets.push(n);S.lotPool+=50;save();render();
+ $("lotMsg").textContent=`Ticket ${String(n).padStart(5,"0")} bought (demo). Pool +50 play sats.`;$("lotMsg").className="mono win";}
+$("buyTicketRP").onclick=()=>buyTicket(10,"rp");
+$("buyTicketSats").onclick=()=>buyTicket(5,"sats");
+$("demoDraw").onclick=()=>{const win=Math.floor(Math.random()*100000);
+ if(S.lotTickets.includes(win)){const prize=S.lotPool;S.bal+=prize;S.lotPool=10000;S.lotTickets=[];save();render();
+  $("lotMsg").textContent=`Drawn ${String(win).padStart(5,"0")} — exact match! Won ${fmt(prize)} play sats (demo).`;$("lotMsg").className="mono win";}
+ else{save();render();$("lotMsg").textContent=`Drawn ${String(win).padStart(5,"0")} — no exact match. Pool carries over (demo). Tickets stay valid.`;$("lotMsg").className="mono";}};
+// ---- Stats ----
+function renderStats(){const diceProfit=S.history.reduce((a,h)=>a+h.profit,0);
+ const open=S.sportsBets.filter(b=>b.status==="OPEN").length;
+ const activeBoosts=Object.keys(S.boosts).filter(k=>S.boosts[k]>Date.now()).length;
+ $("statsBody").innerHTML=[["Play balance",fmt(S.bal)+" sats"],["Reward Points",fmt(S.rp)+" RP"],
+ ["Last free roll",S.lastRollVal===null||S.lastRollVal===undefined?"—":String(S.lastRollVal).padStart(5,"0")],
+ ["Hi-Lo bets (recent)",fmt(S.history.length)],["Hi-Lo profit (recent)",(diceProfit>=0?"+":"")+fmt(diceProfit)+" sats"],
+ ["Sports demo bets",fmt(S.sportsBets.length)+" ("+open+" open)"],["Lottery tickets",fmt(S.lotTickets.length)],
+ ["Lottery pool",fmt(S.lotPool)+" play sats"],["Active boosts",fmt(activeBoosts)],
+ ["Referral ID",S.uid]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");}
+renderEvents();
 newCaptcha();save();render();
 </script></body></html>
