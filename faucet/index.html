@@ -65,6 +65,7 @@ details{border-bottom:1px solid #d5dee8;padding:10px 0}summary{cursor:pointer;fo
 
 <section id="roll" class="active"><div class="card">
 <h1>Free Roll <span class="small">(demo)</span></h1>
+<div class="demo" role="note">📣 <b>Progressive jackpot — how it operates:</b> the jackpot starts at <b>12,500 sats</b> and grows from ad revenue / reserve funding toward a <b>75,000 sats cap</b>. Current jackpot: <b class="mono" id="jackpotPoolNotice">12,500</b> play sats. Odds are unchanged and exact: rolling 10000 is <b>1 in 10,001</b> on every roll. Jackpot winnings have a verification hold before withdrawal: <b>7 days</b> while the reserve is under 250,000 sats, dropping to <b>3 days</b> once the reserve is at or over 250,000 sats. This is demo play sats until a funded backend is live — no real BTC is paid out here. In this demo the pool grows +5 play sats per roll (demo growth only) up to the cap, and resets to 12,500 after a jackpot hit.</div>
 <div class="roll mono" id="rollDisplay">00000</div>
 <p class="mono" id="rollMsg">Roll 0–10000. Base payout 2 play sats. +2 RP per roll.</p>
 <p class="mono blue" id="timer"></p>
@@ -76,8 +77,8 @@ details{border-bottom:1px solid #d5dee8;padding:10px 0}summary{cursor:pointer;fo
 <tr><th>Roll</th><th>Payout</th></tr>
 <tr><td>0 – 9885</td><td>2 sats</td></tr><tr><td>9886 – 9985</td><td>20 sats</td></tr>
 <tr><td>9986 – 9993</td><td>200 sats</td></tr><tr><td>9994 – 9997</td><td>2,000 sats</td></tr>
-<tr><td>9998 – 9999</td><td>20,000 sats</td></tr><tr><td>10000</td><td>75,000 sats jackpot</td></tr>
-</table><p class="small">Active boost multiplies base payout. Demo only.</p></div></section>
+<tr><td>9998 – 9999</td><td>20,000 sats</td></tr><tr><td>10000</td><td><span id="jackpotTier">12,500</span> sats progressive jackpot (starts 12,500, cap 75,000)</td></tr>
+</table><p class="small">Active boost multiplies non-jackpot payouts; the progressive jackpot pays the current pool exactly. Demo only.</p></div></section>
 
 <section id="multiply"><div class="card"><h2>Multiply — Hi-Lo Dice (demo)</h2>
 <label>Bet amount (play sats)</label><input id="bet" type="number" value="10" min="1">
@@ -112,7 +113,7 @@ details{border-bottom:1px solid #d5dee8;padding:10px 0}summary{cursor:pointer;fo
 <section id="withdraw"><div class="card"><h2>Withdraw (demo — not connected)</h2>
 <p class="lose mono">Status: DEMO / NOT CONNECTED — no FaucetPay backend, no real payouts.</p>
 <div id="jackpotHold" class="card" style="display:none;border:2px solid #f7931a;background:#fff8ec">
-<h3>🔒 Jackpot verification hold — 7 days</h3>
+<h3>🔒 Jackpot verification hold — 7 days (3 days once reserve ≥ 250,000 sats)</h3>
 <p class="mono" id="jackpotHoldText"></p>
 <p class="mono" id="jackpotHoldCountdown"></p>
 <p class="small">This hold applies to jackpot winnings only. Your non-jackpot balance is not subject to this hold. In this demo, withdrawals are not connected at all, so nothing can be sent either way.</p></div>
@@ -153,7 +154,8 @@ details{border-bottom:1px solid #d5dee8;padding:10px 0}summary{cursor:pointer;fo
 <details><summary>How often can I free-roll?</summary><p>Once every 60 minutes in the demo. The countdown is saved in your browser.</p></details>
 <details><summary>What are Reward Points (RP)?</summary><p>Play points earned on free rolls (+2 per roll). Spend them on 24-hour boosts or demo lottery tickets. They have no cash value here.</p></details>
 <details><summary>Are the sports odds real?</summary><p>No. Events and odds are samples for testing the bet slip. No real-money betting happens on this page.</p></details>
-<details><summary>Why is there a 7-day hold after a jackpot win?</summary><p>Jackpot winnings (rolling 10000 for 75,000 sats) are held for verification for 7 days after the win before they can be withdrawn. The Withdraw page shows the exact unlock date/time and a live countdown, and the withdraw button stays blocked until the 7 days pass. The hold applies to jackpot winnings only — your non-jackpot balance is not subject to this hold. In this demo it is play sats only and withdrawals are not connected.</p></details>
+<details><summary>How does the progressive jackpot work?</summary><p>The jackpot starts at 12,500 sats and grows from ad revenue / reserve funding toward a 75,000 sats cap; the current amount is shown on the Free Roll page. Odds never change: rolling exactly 10000 is 1 in 10,001 on every roll, whatever the pool size. After a jackpot hit the pool resets to 12,500 sats. In this demo the pool is play sats, grows +5 play sats per roll for demonstration only, and no real BTC is paid out until a funded backend is live.</p></details>
+<details><summary>Why is there a hold after a jackpot win?</summary><p>Jackpot winnings are held for fraud verification before they can be withdrawn: 7 days while the reserve is under 250,000 sats, dropping to 3 days once the reserve is at or over 250,000 sats. The Withdraw page shows the exact unlock date/time and a live countdown, and the withdraw button stays blocked until the hold passes. The hold applies to jackpot winnings only — your non-jackpot balance is not subject to this hold. In this demo it is play sats only and withdrawals are not connected.</p></details>
 <details><summary>What would real payouts require?</summary><p>A funded payout account, a deployed backend that holds keys server-side (never in the page), real captcha/abuse controls, and legal/gambling review for Canada/Manitoba before any real money.</p></details>
 <details><summary>Should I deposit anything?</summary><p>No. Do not deposit anything — there is no deposit feature and no real balance.</p></details>
 </div></section>
@@ -170,21 +172,24 @@ details{border-bottom:1px solid #d5dee8;padding:10px 0}summary{cursor:pointer;fo
 "use strict";
 const $=id=>document.getElementById(id);
 const KEY="neonFaucetDemoV1";
-let S=JSON.parse(localStorage.getItem(KEY)||"null")||{bal:100,rp:0,lastRoll:0,history:[],boosts:{},sportsBets:[],lotTickets:[],lotPool:10000,uid:"u"+Math.random().toString(36).slice(2,9),clientSeed:Math.random().toString(36).slice(2,12),lastRollVal:null,jackpotWinAt:null,jackpotHeldSats:0};
-S.sportsBets=S.sportsBets||[];S.lotTickets=S.lotTickets||[];if(typeof S.lotPool!=="number")S.lotPool=10000;S.boosts=S.boosts||{};S.history=S.history||[];if(!("jackpotWinAt" in S))S.jackpotWinAt=null;if(typeof S.jackpotHeldSats!=="number")S.jackpotHeldSats=0;
+let S=JSON.parse(localStorage.getItem(KEY)||"null")||{bal:100,rp:0,lastRoll:0,history:[],boosts:{},sportsBets:[],lotTickets:[],lotPool:10000,uid:"u"+Math.random().toString(36).slice(2,9),clientSeed:Math.random().toString(36).slice(2,12),lastRollVal:null,jackpotWinAt:null,jackpotHeldSats:0,jackpotPool:12500};
+S.sportsBets=S.sportsBets||[];S.lotTickets=S.lotTickets||[];if(typeof S.lotPool!=="number")S.lotPool=10000;S.boosts=S.boosts||{};S.history=S.history||[];if(!("jackpotWinAt" in S))S.jackpotWinAt=null;if(typeof S.jackpotHeldSats!=="number")S.jackpotHeldSats=0;if(typeof S.jackpotPool!=="number"||S.jackpotPool<12500)S.jackpotPool=12500;if(S.jackpotPool>75000)S.jackpotPool=75000;
 function save(){localStorage.setItem(KEY,JSON.stringify(S))}
 function fmt(n){return Number(n).toLocaleString("en-CA")}
 function render(){$("bal").textContent=fmt(S.bal);$("rp").textContent=fmt(S.rp);
  $("history").innerHTML=S.history.slice(0,20).map(h=>`<tr><td>${h.roll}</td><td>${fmt(h.bet)}</td><td>${h.mult.toFixed(2)}x</td><td class="${h.profit>=0?'win':'lose'}">${h.profit>=0?'+':''}${fmt(h.profit)}</td></tr>`).join("")||'<tr><td colspan="4" class="small">No bets yet.</td></tr>';
  $("refLink").value=location.origin+location.pathname+"?r="+S.uid;$("rpBig").textContent=fmt(S.rp);
- renderBoosts();renderMyBets();renderLottery();renderStats();tickTimer();updateMult();renderJackpotHold();}
+ renderBoosts();renderMyBets();renderLottery();renderStats();tickTimer();updateMult();renderJackpotHold();$("jackpotPoolNotice").textContent=fmt(S.jackpotPool);$("jackpotTier").textContent=fmt(S.jackpotPool);}
 document.querySelectorAll("nav button[data-tab]").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");
  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));$(b.dataset.tab).classList.add("active");
  $("menuPanel").classList.remove("open");$("menuBtn").setAttribute("aria-expanded","false");});
 $("menuBtn").onclick=e=>{e.stopPropagation();const open=$("menuPanel").classList.toggle("open");$("menuBtn").setAttribute("aria-expanded",String(open));};
 document.addEventListener("click",e=>{if(!$("menuPanel").contains(e.target)){$("menuPanel").classList.remove("open");$("menuBtn").setAttribute("aria-expanded","false");}});
-// 7-day jackpot withdrawal hold (verification)
+// Progressive jackpot: starts 12,500, cap 75,000, odds 1 in 10,001 unchanged.
+// Verification hold: 7 days while reserve < 250,000 sats, 3 days at/over
+// (backend computes from real reserve; demo has no reserve, so 7 days applies).
+const JACKPOT_START=12500,JACKPOT_CAP=75000,JACKPOT_DEMO_GROWTH=5;
 const JACKPOT_HOLD_MS=7*24*3600000;
 function jackpotUnlockAt(){return S.jackpotWinAt?S.jackpotWinAt+JACKPOT_HOLD_MS:0;}
 function jackpotHoldActive(){return !!S.jackpotWinAt&&Date.now()<jackpotUnlockAt();}
@@ -198,7 +203,7 @@ function renderJackpotHold(){const box=$("jackpotHold");if(!box)return;const btn
 setInterval(renderJackpotHold,1000);
 // captcha placeholder
 let capA=0;function newCaptcha(){const a=1+Math.floor(Math.random()*9),b=1+Math.floor(Math.random()*9);capA=a+b;$("captchaQ").textContent=`${a} + ${b} = ?`;$("captchaA").value="";}
-function payoutFor(r){if(r===10000)return 75000;if(r>=9998)return 20000;if(r>=9994)return 2000;if(r>=9986)return 200;if(r>=9886)return 20;return 2;}
+function payoutFor(r){if(r===10000)return Math.min(S.jackpotPool,JACKPOT_CAP);if(r>=9998)return 20000;if(r>=9994)return 2000;if(r>=9986)return 200;if(r>=9886)return 20;return 2;}
 function boostMult(){let m=1;const now=Date.now();for(const k in S.boosts){if(S.boosts[k]>now)m=Math.max(m,{"b100":2,"b500":6,"b1000":11}[k]||1);}return m;}
 function extraRP(){return (S.boosts.rp&&S.boosts.rp>Date.now())?5:0;}
 function tickTimer(){const left=S.lastRoll+3600000-Date.now();const btn=$("rollBtn");
@@ -209,8 +214,8 @@ $("rollBtn").onclick=()=>{if(Date.now()<S.lastRoll+3600000)return;
  if(parseInt($("captchaA").value,10)!==capA){$("rollMsg").textContent="Wrong human-check answer.";$("rollMsg").className="mono lose";return;}
  $("rollBtn").disabled=true;let n=0;const iv=setInterval(()=>{$("rollDisplay").textContent=String(Math.floor(Math.random()*10001)).padStart(5,"0");if(++n>18){clearInterval(iv);
   const r=Math.floor(Math.random()*10001);$("rollDisplay").textContent=String(r).padStart(5,"0");
-  const pay=payoutFor(r)*boostMult();S.bal+=pay;if(r===10000){S.jackpotWinAt=Date.now();S.jackpotHeldSats=pay;}S.rp+=2+extraRP();S.lastRoll=Date.now();S.lastRollVal=r;save();newCaptcha();render();
-  $("rollMsg").textContent=`Rolled ${r} — won ${fmt(pay)} play sats +${2+extraRP()} RP (demo).`+(r===10000?` JACKPOT — 7-day verification hold: jackpot winnings unlock ${new Date(jackpotUnlockAt()).toLocaleString("en-CA")}. See Withdraw page.`:"");$("rollMsg").className="mono win";}},60);};
+  const pay=r===10000?payoutFor(r):payoutFor(r)*boostMult();S.bal+=pay;if(r===10000){S.jackpotWinAt=Date.now();S.jackpotHeldSats=pay;S.jackpotPool=JACKPOT_START;}else{S.jackpotPool=Math.min(JACKPOT_CAP,S.jackpotPool+JACKPOT_DEMO_GROWTH);}S.rp+=2+extraRP();S.lastRoll=Date.now();S.lastRollVal=r;save();newCaptcha();render();
+  $("rollMsg").textContent=`Rolled ${r} — won ${fmt(pay)} play sats +${2+extraRP()} RP (demo).`+(r===10000?` JACKPOT — pool resets to 12,500. Verification hold (7 days while reserve is under 250,000 sats; 3 days at/over): jackpot winnings unlock ${new Date(jackpotUnlockAt()).toLocaleString("en-CA")}. See Withdraw page.`:"");$("rollMsg").className="mono win";}},60);};
 // multiply
 function thresholds(){const m=parseFloat($("mult").value);const chance=Math.min(95,95/m); // at 2.00x: HI >5250, LO <4750
  const span=Math.round(chance*100);return{m,chance,hi:10000-span,lo:span};}
@@ -238,7 +243,7 @@ function renderBoosts(){$("boosts").innerHTML=BOOSTS.map(([k,name,cost])=>{const
 setInterval(()=>{renderBoosts();renderLottery();},30000);
 // referrals / withdraw
 $("copyRef").onclick=async()=>{try{await navigator.clipboard.writeText($("refLink").value);$("refMsg").textContent="Copied.";}catch(e){$("refLink").select();$("refMsg").textContent="Select and copy manually.";}};
-$("wdBtn").onclick=()=>{if(jackpotHoldActive()){$("wdMsg").textContent=`Blocked: jackpot verification hold — jackpot winnings unlock ${new Date(jackpotUnlockAt()).toLocaleString("en-CA")} (7 days after the jackpot win). Non-jackpot balance is not held, but demo withdrawals are not connected.`;$("wdMsg").className="mono lose";return;}$("wdMsg").textContent="Demo only — withdrawal NOT sent. No backend connected, no real BTC paid.";$("wdMsg").className="mono lose";};
+$("wdBtn").onclick=()=>{if(jackpotHoldActive()){$("wdMsg").textContent=`Blocked: jackpot verification hold — jackpot winnings unlock ${new Date(jackpotUnlockAt()).toLocaleString("en-CA")} (verification hold: 7 days while reserve is under 250,000 sats, 3 days at/over). Non-jackpot balance is not held, but demo withdrawals are not connected.`;$("wdMsg").className="mono lose";return;}$("wdMsg").textContent="Demo only — withdrawal NOT sent. No backend connected, no real BTC paid.";$("wdMsg").className="mono lose";};
 // provably fair modal
 async function sha256(text){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
  return [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,"0")).join("");}
@@ -304,7 +309,7 @@ function renderStats(){const diceProfit=S.history.reduce((a,h)=>a+h.profit,0);
  ["Last free roll",S.lastRollVal===null||S.lastRollVal===undefined?"—":String(S.lastRollVal).padStart(5,"0")],
  ["Hi-Lo bets (recent)",fmt(S.history.length)],["Hi-Lo profit (recent)",(diceProfit>=0?"+":"")+fmt(diceProfit)+" sats"],
  ["Sports demo bets",fmt(S.sportsBets.length)+" ("+open+" open)"],["Lottery tickets",fmt(S.lotTickets.length)],
- ["Lottery pool",fmt(S.lotPool)+" play sats"],["Active boosts",fmt(activeBoosts)],
+ ["Lottery pool",fmt(S.lotPool)+" play sats"],["Progressive jackpot pool",fmt(S.jackpotPool)+" play sats (cap 75,000)"],["Active boosts",fmt(activeBoosts)],
  ["Referral ID",S.uid]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");}
 renderEvents();
 newCaptcha();save();render();
