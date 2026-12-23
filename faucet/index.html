@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neon Faucet — DEMO</title>
+<meta name="description" content="Demo crypto faucet. Play satoshis only, no real BTC payouts.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0e14;color:#e5e7eb;font-family:system-ui,Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+header{position:sticky;top:0;background:#0b0e14ee;border-bottom:1px solid #1f2937;padding:10px 14px;z-index:5}
+nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;max-width:1100px;margin:auto}
+nav button{background:#121826;color:#00d4ff;border:1px solid #1f2937;border-radius:8px;padding:9px 12px;font-weight:700;cursor:pointer}
+nav button.active{color:#00ff88;border-color:#00ff88}
+.pill{margin-left:auto;background:#121826;border:1px solid #1f2937;border-radius:999px;padding:8px 12px}
+.pill b{color:#00ff88}.pill span{color:#00d4ff}
+main{max-width:1100px;margin:auto;padding:16px}
+.demo{background:#2a0a1a;border:1px solid #ff007f;color:#ffd7ea;border-radius:10px;padding:12px;margin-bottom:14px;font-weight:700}
+.card{background:#121826;border:1px solid #1f2937;border-radius:12px;padding:18px;margin-bottom:16px}
+h1{font-size:28px;margin:4px 0}h2{margin-top:0}
+table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #1f2937;padding:8px;text-align:left}
+.roll{font-size:56px;letter-spacing:6px;text-align:center;color:#00ff88;padding:18px}
+.btn{background:#00ff88;color:#04120a;border:0;border-radius:10px;padding:14px 22px;font-size:18px;font-weight:900;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn.blue{background:#00d4ff}.btn.mag{background:#ff007f;color:#fff}
+input,select{width:100%;background:#0b0e14;color:#fff;border:1px solid #1f2937;border-radius:8px;padding:11px;margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.small{color:#9ca3af;font-size:14px}.win{color:#00ff88}.lose{color:#ff007f}.blue{color:#00d4ff}
+section{display:none}section.active{display:block}
+.modal{display:none;position:fixed;inset:0;background:#000a;z-index:20}.modal.open{display:block}
+.modalbox{background:#121826;border:1px solid #1f2937;border-radius:12px;max-width:640px;margin:8vh auto;padding:20px;word-break:break-all}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}
+@media(max-width:640px){.roll{font-size:42px}.pill{margin-left:0;width:100%}}
+</style></head><body>
+<header><nav>
+<button data-tab="roll" class="active">FREE ROLL</button><button data-tab="multiply">MULTIPLY</button>
+<button data-tab="rewards">REWARDS</button><button data-tab="referrals">REFERRALS</button><button data-tab="withdraw">WITHDRAW</button>
+<div class="pill mono"><b id="bal">0</b> sats · <span id="rp">0</span> RP</div>
+</nav></header>
+<main>
+<div class="demo">⚠ DEMO MODE — play satoshis only. No real BTC, no real payouts. Withdrawals are not connected. Do not deposit anything.</div>
+
+<section id="roll" class="active"><div class="card">
+<h1>Free Roll <span class="small">(demo)</span></h1>
+<div class="roll mono" id="rollDisplay">00000</div>
+<p class="mono" id="rollMsg">Roll 0–10000. Base payout 2 play sats. +2 RP per roll.</p>
+<p class="mono blue" id="timer"></p>
+<label class="small">Human check placeholder: <span id="captchaQ" class="mono"></span></label>
+<input id="captchaA" inputmode="numeric" placeholder="Answer">
+<button class="btn" id="rollBtn">ROLL!</button>
+<button class="btn blue" id="fairBtn" type="button">Provably Fair</button>
+</div><div class="card"><h2>Payout tiers</h2><table class="mono">
+<tr><th>Roll</th><th>Payout</th></tr>
+<tr><td>0 – 9885</td><td>2 sats</td></tr><tr><td>9886 – 9985</td><td>20 sats</td></tr>
+<tr><td>9986 – 9993</td><td>200 sats</td></tr><tr><td>9994 – 9997</td><td>2,000 sats</td></tr>
+<tr><td>9998 – 9999</td><td>20,000 sats</td></tr><tr><td>10000</td><td>200,000 sats jackpot</td></tr>
+</table><p class="small">Active boost multiplies base payout. Demo only.</p></div></section>
+
+<section id="multiply"><div class="card"><h2>Multiply — Hi-Lo Dice (demo)</h2>
+<label>Bet amount (play sats)</label><input id="bet" type="number" value="10" min="1">
+<div class="row"><button class="btn blue" data-bet="half">1/2</button><button class="btn blue" data-bet="double">2x</button>
+<button class="btn blue" data-bet="min">MIN</button><button class="btn blue" data-bet="max">MAX</button></div>
+<label>Payout multiplier: <span class="mono blue" id="multLabel">2.00x</span> · Win chance <span class="mono" id="chanceLabel"></span></label>
+<input id="mult" type="range" min="1.10" max="10" step="0.05" value="2">
+<p class="small">BET HI wins on roll &gt; 5250 at 2.00x default threshold scaling; BET LO wins on roll &lt; 4750. Thresholds adjust with multiplier: HI &gt; <span class="mono" id="hiT"></span>, LO &lt; <span class="mono" id="loT"></span>.</p>
+<div class="roll mono" id="diceDisplay">—</div><p class="mono" id="diceMsg"></p>
+<div class="row"><button class="btn" id="betHi">BET HI</button><button class="btn mag" id="betLo">BET LO</button></div>
+</div><div class="card"><h2>History</h2><table class="mono"><thead><tr><th>Roll</th><th>Bet</th><th>Mult</th><th>Profit/Loss</th></tr></thead><tbody id="history"></tbody></table></div></section>
+
+<section id="rewards"><div class="card"><h2>Rewards — RP Boost Shop (demo)</h2>
+<p class="small">Boosts last 24 hours. Countdowns shown when active.</p><div class="grid" id="boosts"></div></div></section>
+
+<section id="referrals"><div class="card"><h2>Referrals (demo)</h2>
+<label>Your referral link</label><input id="refLink" readonly>
+<button class="btn blue" id="copyRef">Copy link</button><p class="mono" id="refMsg"></p>
+<div class="grid"><div class="card"><h3>Total Referrals</h3><p class="mono" id="refTotal">0</p></div>
+<div class="card"><h3>50% Commission Earned</h3><p class="mono" id="refEarned">0 sats</p></div></div>
+<table class="mono"><thead><tr><th>User</th><th>Rolls</th><th>Commission</th></tr></thead><tbody><tr><td colspan="3" class="small">No referrals yet (demo).</td></tr></tbody></table>
+</div></section>
+
+<section id="withdraw"><div class="card"><h2>Withdraw (demo — not connected)</h2>
+<p class="lose mono">Status: DEMO / NOT CONNECTED — no FaucetPay backend, no real payouts.</p>
+<label>FaucetPay email/address</label><input id="wdAddr" placeholder="you@example.com">
+<label>Amount (play sats)</label><input id="wdAmt" type="number" min="1">
+<button class="btn" id="wdBtn">Request Withdrawal</button><p class="mono" id="wdMsg"></p>
+<p class="small">This form never sends real BTC in demo mode. Real payouts require a funded backend — see README.</p></div></section>
+</main>
+
+<div class="modal" id="fairModal"><div class="modalbox"><h2>Provably Fair (demo stub)</h2>
+<p class="small">Server seed hash (SHA-256) is shown before roll; seed revealed after in a real backend. Demo generates locally.</p>
+<p class="mono">Client seed: <span id="clientSeed"></span></p>
+<p class="mono">Server seed hash: <span id="serverHash">…</span></p>
+<p class="mono">Last roll: <span id="fairRoll">—</span></p>
+<button class="btn blue" id="closeFair">Close</button></div></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const KEY="neonFaucetDemoV1";
+let S=JSON.parse(localStorage.getItem(KEY)||"null")||{bal:100,rp:0,lastRoll:0,history:[],boosts:{},uid:"u"+Math.random().toString(36).slice(2,9),clientSeed:Math.random().toString(36).slice(2,12),lastRollVal:null};
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function fmt(n){return Number(n).toLocaleString("en-CA")}
+function render(){$("bal").textContent=fmt(S.bal);$("rp").textContent=fmt(S.rp);
+ $("history").innerHTML=S.history.slice(0,20).map(h=>`<tr><td>${h.roll}</td><td>${fmt(h.bet)}</td><td>${h.mult.toFixed(2)}x</td><td class="${h.profit>=0?'win':'lose'}">${h.profit>=0?'+':''}${fmt(h.profit)}</td></tr>`).join("")||'<tr><td colspan="4" class="small">No bets yet.</td></tr>';
+ $("refLink").value=location.origin+location.pathname+"?r="+S.uid;renderBoosts();tickTimer();updateMult();}
+document.querySelectorAll("nav button[data-tab]").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+ document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));$(b.dataset.tab).classList.add("active");});
+// captcha placeholder
+let capA=0;function newCaptcha(){const a=1+Math.floor(Math.random()*9),b=1+Math.floor(Math.random()*9);capA=a+b;$("captchaQ").textContent=`${a} + ${b} = ?`;$("captchaA").value="";}
+function payoutFor(r){if(r===10000)return 200000;if(r>=9998)return 20000;if(r>=9994)return 2000;if(r>=9986)return 200;if(r>=9886)return 20;return 2;}
+function boostMult(){let m=1;const now=Date.now();for(const k in S.boosts){if(S.boosts[k]>now)m=Math.max(m,{"b100":2,"b500":6,"b1000":11}[k]||1);}return m;}
+function extraRP(){return (S.boosts.rp&&S.boosts.rp>Date.now())?5:0;}
+function tickTimer(){const left=S.lastRoll+3600000-Date.now();const btn=$("rollBtn");
+ if(left>0){btn.disabled=true;const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);$("timer").textContent=`Next roll in ${m}:${String(s).padStart(2,"0")}`;}
+ else{btn.disabled=false;$("timer").textContent="Ready to roll.";}}
+setInterval(tickTimer,1000);
+$("rollBtn").onclick=()=>{if(Date.now()<S.lastRoll+3600000)return;
+ if(parseInt($("captchaA").value,10)!==capA){$("rollMsg").textContent="Wrong human-check answer.";$("rollMsg").className="mono lose";return;}
+ $("rollBtn").disabled=true;let n=0;const iv=setInterval(()=>{$("rollDisplay").textContent=String(Math.floor(Math.random()*10001)).padStart(5,"0");if(++n>18){clearInterval(iv);
+  const r=Math.floor(Math.random()*10001);$("rollDisplay").textContent=String(r).padStart(5,"0");
+  const pay=payoutFor(r)*boostMult();S.bal+=pay;S.rp+=2+extraRP();S.lastRoll=Date.now();S.lastRollVal=r;save();newCaptcha();render();
+  $("rollMsg").textContent=`Rolled ${r} — won ${fmt(pay)} play sats +${2+extraRP()} RP (demo).`;$("rollMsg").className="mono win";}},60);};
+// multiply
+function thresholds(){const m=parseFloat($("mult").value);const chance=Math.min(95,95/m); // at 2.00x: HI >5250, LO <4750
+ const span=Math.round(chance*100);return{m,chance,hi:10000-span,lo:span};}
+function updateMult(){const t=thresholds();$("multLabel").textContent=t.m.toFixed(2)+"x";$("chanceLabel").textContent=t.chance.toFixed(2)+"%";$("hiT").textContent=t.hi;$("loT").textContent=t.lo;}
+$("mult").oninput=updateMult;
+document.querySelectorAll("[data-bet]").forEach(b=>b.onclick=()=>{let v=parseInt($("bet").value,10)||0;
+ if(b.dataset.bet==="half")v=Math.max(1,Math.floor(v/2));if(b.dataset.bet==="double")v=v*2;
+ if(b.dataset.bet==="min")v=1;if(b.dataset.bet==="max")v=Math.max(1,S.bal);$("bet").value=v;});
+function placeBet(dir){const bet=parseInt($("bet").value,10)||0;const t=thresholds();
+ if(bet<1||bet>S.bal){$("diceMsg").textContent="Invalid bet or insufficient play balance.";$("diceMsg").className="mono lose";return;}
+ const r=Math.floor(Math.random()*10001);const win=dir==="hi"?r>t.hi:r<t.lo;
+ const profit=win?Math.floor(bet*(t.m-1)):-bet;S.bal+=profit;
+ S.history.unshift({roll:r,bet,mult:t.m,profit});S.history=S.history.slice(0,50);save();render();
+ $("diceDisplay").textContent=String(r).padStart(5,"0");
+ $("diceMsg").textContent=win?`Won ${fmt(profit)} play sats (demo).`:`Lost ${fmt(bet)} play sats (demo).`;
+ $("diceMsg").className="mono "+(win?"win":"lose");}
+$("betHi").onclick=()=>placeBet("hi");$("betLo").onclick=()=>placeBet("lo");
+// boosts
+const BOOSTS=[["b100","+100% FREE ROLL",100],["b500","+500% FREE ROLL",500],["b1000","+1000% FREE ROLL",1000],["rp","Extra RP per roll (+5)",150]];
+function renderBoosts(){$("boosts").innerHTML=BOOSTS.map(([k,name,cost])=>{const until=S.boosts[k]||0;const active=until>Date.now();
+ const left=active?Math.ceil((until-Date.now())/3600000)+"h left":"";
+ return `<div class="card"><h3>${name}</h3><p class="mono">${cost} RP · 24h</p><p class="mono blue">${active?"ACTIVE · "+left:""}</p><button class="btn blue" data-boost="${k}" ${active?"disabled":""}>Activate</button></div>`;}).join("");
+ document.querySelectorAll("[data-boost]").forEach(b=>b.onclick=()=>{const item=BOOSTS.find(x=>x[0]===b.dataset.boost);
+  if(S.rp<item[2]){alert("Not enough RP (demo).");return;}S.rp-=item[2];S.boosts[item[0]]=Date.now()+86400000;save();render();});}
+setInterval(renderBoosts,60000);
+// referrals / withdraw
+$("copyRef").onclick=async()=>{try{await navigator.clipboard.writeText($("refLink").value);$("refMsg").textContent="Copied.";}catch(e){$("refLink").select();$("refMsg").textContent="Select and copy manually.";}};
+$("wdBtn").onclick=()=>{$("wdMsg").textContent="Demo only — withdrawal NOT sent. No backend connected, no real BTC paid.";$("wdMsg").className="mono lose";};
+// provably fair modal
+async function sha256(text){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
+ return [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+$("fairBtn").onclick=async()=>{$("fairModal").classList.add("open");$("clientSeed").textContent=S.clientSeed;
+ $("serverHash").textContent=await sha256("demo-server-seed-"+S.clientSeed);$("fairRoll").textContent=S.lastRollVal??"—";};
+$("closeFair").onclick=()=>$("fairModal").classList.remove("open");
+newCaptcha();save();render();
+</script></body></html>
