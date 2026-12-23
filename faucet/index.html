@@ -65,7 +65,7 @@ details{border-bottom:1px solid #d5dee8;padding:10px 0}summary{cursor:pointer;fo
 
 <section id="roll" class="active"><div class="card">
 <h1>Free Roll <span class="small">(demo)</span></h1>
-<div class="demo" role="note">📣 <b>Progressive jackpot — how it operates:</b> the jackpot starts now at <b>22,000 sats (~$15 CAD)</b> and grows from ad revenue / reserve funding toward a <b>370,000 sats cap (~$250 CAD)</b>. Once affordable (reserve at or over 250,000 sats) the starter point rises to <b>52,000 sats (~$35 CAD)</b> after each hit. CAD figures are approximate and move with the BTC price. Current jackpot: <b class="mono" id="jackpotPoolNotice">22,000</b> play sats. Odds are unchanged and exact: rolling 10000 is <b>1 in 10,001</b> on every roll. Jackpot winnings have a verification hold before withdrawal: <b>7 days</b> while the reserve is under 250,000 sats, dropping to <b>3 days</b> once the reserve is at or over 250,000 sats. This is demo play sats until a funded backend is live — no real BTC is paid out here. In this demo the pool grows +5 play sats per roll (demo growth only) up to the cap, and resets to the current starter point (22,000 now; 52,000 once affordable) after a jackpot hit.</div>
+<div class="demo" role="note">📣 <b>Progressive jackpot — how it operates:</b> <b>Phase 1 (now):</b> starts at <b>22,000 sats (~$15 CAD)</b>, grows from ad revenue / reserve funding to a <b>74,000 sats cap (~$50 CAD)</b>. <b>Phase 2</b> (reserve at or over 150,000 sats): starts at <b>37,000 sats (~$25 CAD)</b>, cap <b>111,000 sats (~$75 CAD)</b>. <b>Phase 3 — the roof</b> (reserve at or over 400,000 sats): starts at <b>52,000 sats (~$35 CAD)</b>, cap <b>222,000 sats (~$150 CAD)</b>, and stops there. CAD figures are approximate and move with the BTC price; sats amounts are fixed. Current jackpot: <b class="mono" id="jackpotPoolNotice">22,000</b> play sats (Phase 1). Odds are unchanged and exact: rolling 10000 is <b>1 in 10,001</b> on every roll. Jackpot winnings have a verification hold before withdrawal: <b>7 days</b> while the reserve is under 250,000 sats, dropping to <b>3 days</b> once the reserve is at or over 250,000 sats. This is demo play sats until a funded backend is live — no real BTC is paid out here. In this demo the Phase 1 pool grows +5 play sats per roll (demo growth only) up to the 74,000 cap, and resets to the Phase 1 start (22,000) after a jackpot hit.</div>
 <div class="roll mono" id="rollDisplay">00000</div>
 <p class="mono" id="rollMsg">Roll 0–10000. Base payout 2 play sats. +2 RP per roll.</p>
 <p class="mono blue" id="timer"></p>
@@ -77,7 +77,7 @@ details{border-bottom:1px solid #d5dee8;padding:10px 0}summary{cursor:pointer;fo
 <tr><th>Roll</th><th>Payout</th></tr>
 <tr><td>0 – 9885</td><td>2 sats</td></tr><tr><td>9886 – 9985</td><td>20 sats</td></tr>
 <tr><td>9986 – 9993</td><td>200 sats</td></tr><tr><td>9994 – 9997</td><td>2,000 sats</td></tr>
-<tr><td>9998 – 9999</td><td>20,000 sats</td></tr><tr><td>10000</td><td><span id="jackpotTier">22,000</span> sats progressive jackpot (starts 22,000 ~$15 CAD now, starter rises to 52,000 ~$35 CAD once affordable, cap 370,000 ~$250 CAD; CAD approx moves with BTC price)</td></tr>
+<tr><td>9998 – 9999</td><td>20,000 sats</td></tr><tr><td>10000</td><td><span id="jackpotTier">22,000</span> sats progressive jackpot — Phase 1 now: start 22,000 ~$15 CAD, cap 74,000 ~$50 CAD; Phase 2 (reserve ≥150,000): start 37,000 ~$25 CAD, cap 111,000 ~$75 CAD; Phase 3 roof (reserve ≥400,000): start 52,000 ~$35 CAD, cap 222,000 ~$150 CAD and stops there; CAD approx moves with BTC price</td></tr>
 </table><p class="small">Active boost multiplies non-jackpot payouts; the progressive jackpot pays the current pool exactly. Demo only.</p></div></section>
 
 <section id="multiply"><div class="card"><h2>Multiply — Hi-Lo Dice (demo)</h2>
@@ -154,7 +154,7 @@ details{border-bottom:1px solid #d5dee8;padding:10px 0}summary{cursor:pointer;fo
 <details><summary>How often can I free-roll?</summary><p>Once every 60 minutes in the demo. The countdown is saved in your browser.</p></details>
 <details><summary>What are Reward Points (RP)?</summary><p>Play points earned on free rolls (+2 per roll). Spend them on 24-hour boosts or demo lottery tickets. They have no cash value here.</p></details>
 <details><summary>Are the sports odds real?</summary><p>No. Events and odds are samples for testing the bet slip. No real-money betting happens on this page.</p></details>
-<details><summary>How does the progressive jackpot work?</summary><p>The jackpot starts now at 22,000 sats (~$15 CAD) and grows from ad revenue / reserve funding toward a 370,000 sats cap (~$250 CAD); the current amount is shown on the Free Roll page. Once affordable (reserve at or over 250,000 sats) the starter point rises to 52,000 sats (~$35 CAD) after each hit. CAD figures are approximate and move with the BTC price. Odds never change: rolling exactly 10000 is 1 in 10,001 on every roll, whatever the pool size. Jackpot winnings are held for verification before withdrawal: 7 days while the reserve is under 250,000 sats, dropping to 3 days at or over 250,000 sats. In this demo the pool is play sats, grows +5 play sats per roll for demonstration only, and no real BTC is paid out until a funded backend is live.</p></details>
+<details><summary>How does the progressive jackpot work?</summary><p>Three phases, advancing as the reserve grows. Phase 1 (now): starts at 22,000 sats (~$15 CAD), cap 74,000 sats (~$50 CAD). Phase 2 at reserve at or over 150,000 sats: starts at 37,000 sats (~$25 CAD), cap 111,000 sats (~$75 CAD). Phase 3 — the roof — at reserve at or over 400,000 sats: starts at 52,000 sats (~$35 CAD), cap 222,000 sats (~$150 CAD), and stops there. The pool grows from ad revenue / reserve funding; the current Phase 1 amount is shown on the Free Roll page. CAD figures are approximate and move with the BTC price; sats amounts are fixed. Odds never change: rolling exactly 10000 is 1 in 10,001 on every roll, whatever the phase or pool size. Jackpot winnings are held for verification before withdrawal: 7 days while the reserve is under 250,000 sats, dropping to 3 days at or over 250,000 sats. In this demo the pool is play sats, grows +5 play sats per roll for demonstration only up to the Phase 1 cap, and no real BTC is paid out until a funded backend is live.</p></details>
 <details><summary>Why is there a hold after a jackpot win?</summary><p>Jackpot winnings are held for fraud verification before they can be withdrawn: 7 days while the reserve is under 250,000 sats, dropping to 3 days once the reserve is at or over 250,000 sats. The Withdraw page shows the exact unlock date/time and a live countdown, and the withdraw button stays blocked until the hold passes. The hold applies to jackpot winnings only — your non-jackpot balance is not subject to this hold. In this demo it is play sats only and withdrawals are not connected.</p></details>
 <details><summary>What would real payouts require?</summary><p>A funded payout account, a deployed backend that holds keys server-side (never in the page), real captcha/abuse controls, and legal/gambling review for Canada/Manitoba before any real money.</p></details>
 <details><summary>Should I deposit anything?</summary><p>No. Do not deposit anything — there is no deposit feature and no real balance.</p></details>
@@ -173,7 +173,7 @@ details{border-bottom:1px solid #d5dee8;padding:10px 0}summary{cursor:pointer;fo
 const $=id=>document.getElementById(id);
 const KEY="neonFaucetDemoV1";
 let S=JSON.parse(localStorage.getItem(KEY)||"null")||{bal:100,rp:0,lastRoll:0,history:[],boosts:{},sportsBets:[],lotTickets:[],lotPool:10000,uid:"u"+Math.random().toString(36).slice(2,9),clientSeed:Math.random().toString(36).slice(2,12),lastRollVal:null,jackpotWinAt:null,jackpotHeldSats:0,jackpotPool:22000};
-S.sportsBets=S.sportsBets||[];S.lotTickets=S.lotTickets||[];if(typeof S.lotPool!=="number")S.lotPool=10000;S.boosts=S.boosts||{};S.history=S.history||[];if(!("jackpotWinAt" in S))S.jackpotWinAt=null;if(typeof S.jackpotHeldSats!=="number")S.jackpotHeldSats=0;if(typeof S.jackpotPool!=="number"||S.jackpotPool<22000)S.jackpotPool=22000;if(S.jackpotPool>370000)S.jackpotPool=370000;
+S.sportsBets=S.sportsBets||[];S.lotTickets=S.lotTickets||[];if(typeof S.lotPool!=="number")S.lotPool=10000;S.boosts=S.boosts||{};S.history=S.history||[];if(!("jackpotWinAt" in S))S.jackpotWinAt=null;if(typeof S.jackpotHeldSats!=="number")S.jackpotHeldSats=0;if(typeof S.jackpotPool!=="number"||S.jackpotPool<22000)S.jackpotPool=22000;if(S.jackpotPool>74000)S.jackpotPool=74000;
 function save(){localStorage.setItem(KEY,JSON.stringify(S))}
 function fmt(n){return Number(n).toLocaleString("en-CA")}
 function render(){$("bal").textContent=fmt(S.bal);$("rp").textContent=fmt(S.rp);
@@ -186,12 +186,14 @@ document.querySelectorAll("nav button[data-tab]").forEach(b=>b.onclick=()=>{
  $("menuPanel").classList.remove("open");$("menuBtn").setAttribute("aria-expanded","false");});
 $("menuBtn").onclick=e=>{e.stopPropagation();const open=$("menuPanel").classList.toggle("open");$("menuBtn").setAttribute("aria-expanded",String(open));};
 document.addEventListener("click",e=>{if(!$("menuPanel").contains(e.target)){$("menuPanel").classList.remove("open");$("menuBtn").setAttribute("aria-expanded","false");}});
-// Progressive jackpot: starts 22,000 (~$15 CAD) now, starter rises to 52,000 (~$35 CAD)
-// once affordable (reserve >= 250,000 sats), cap 370,000 (~$250 CAD); CAD approx moves
-// with BTC price; odds 1 in 10,001 unchanged.
+// Progressive jackpot phases (CAD approx at $67,600 BTC, sats fixed):
+// Phase 1 now: start 22,000 (~$15), cap 74,000 (~$50).
+// Phase 2 (reserve >= 150,000): start 37,000 (~$25), cap 111,000 (~$75).
+// Phase 3/roof (reserve >= 400,000): start 52,000 (~$35), cap 222,000 (~$150), stops there.
+// Demo is Phase 1. Odds exact 1 in 10,001. CAD moves with BTC price.
 // Verification hold: 7 days while reserve < 250,000 sats, 3 days at/over
 // (backend computes from real reserve; demo has no reserve, so 7 days applies).
-const JACKPOT_START=22000,JACKPOT_STARTER_AFFORDABLE=52000,JACKPOT_CAP=370000,JACKPOT_DEMO_GROWTH=5;
+const JACKPOT_PHASES=[{phase:1,start:22000,cap:74000,reserveAtLeast:0},{phase:2,start:37000,cap:111000,reserveAtLeast:150000},{phase:3,start:52000,cap:222000,reserveAtLeast:400000}];const JACKPOT_CURRENT_PHASE=JACKPOT_PHASES[0],JACKPOT_START=JACKPOT_CURRENT_PHASE.start,JACKPOT_CAP=JACKPOT_CURRENT_PHASE.cap,JACKPOT_DEMO_GROWTH=5;
 const JACKPOT_HOLD_MS=7*24*3600000;
 function jackpotUnlockAt(){return S.jackpotWinAt?S.jackpotWinAt+JACKPOT_HOLD_MS:0;}
 function jackpotHoldActive(){return !!S.jackpotWinAt&&Date.now()<jackpotUnlockAt();}
@@ -217,7 +219,7 @@ $("rollBtn").onclick=()=>{if(Date.now()<S.lastRoll+3600000)return;
  $("rollBtn").disabled=true;let n=0;const iv=setInterval(()=>{$("rollDisplay").textContent=String(Math.floor(Math.random()*10001)).padStart(5,"0");if(++n>18){clearInterval(iv);
   const r=Math.floor(Math.random()*10001);$("rollDisplay").textContent=String(r).padStart(5,"0");
   const pay=r===10000?payoutFor(r):payoutFor(r)*boostMult();S.bal+=pay;if(r===10000){S.jackpotWinAt=Date.now();S.jackpotHeldSats=pay;S.jackpotPool=JACKPOT_START;}else{S.jackpotPool=Math.min(JACKPOT_CAP,S.jackpotPool+JACKPOT_DEMO_GROWTH);}S.rp+=2+extraRP();S.lastRoll=Date.now();S.lastRollVal=r;save();newCaptcha();render();
-  $("rollMsg").textContent=`Rolled ${r} — won ${fmt(pay)} play sats +${2+extraRP()} RP (demo).`+(r===10000?` JACKPOT — pool resets to the current starter point (22,000 now; 52,000 once affordable). Verification hold (7 days while reserve is under 250,000 sats; 3 days at/over): jackpot winnings unlock ${new Date(jackpotUnlockAt()).toLocaleString("en-CA")}. See Withdraw page.`:"");$("rollMsg").className="mono win";}},60);};
+  $("rollMsg").textContent=`Rolled ${r} — won ${fmt(pay)} play sats +${2+extraRP()} RP (demo).`+(r===10000?` JACKPOT — pool resets to the Phase 1 start (22,000). Verification hold (7 days while reserve is under 250,000 sats; 3 days at/over): jackpot winnings unlock ${new Date(jackpotUnlockAt()).toLocaleString("en-CA")}. See Withdraw page.`:"");$("rollMsg").className="mono win";}},60);};
 // multiply
 function thresholds(){const m=parseFloat($("mult").value);const chance=Math.min(95,95/m); // at 2.00x: HI >5250, LO <4750
  const span=Math.round(chance*100);return{m,chance,hi:10000-span,lo:span};}
@@ -311,7 +313,7 @@ function renderStats(){const diceProfit=S.history.reduce((a,h)=>a+h.profit,0);
  ["Last free roll",S.lastRollVal===null||S.lastRollVal===undefined?"—":String(S.lastRollVal).padStart(5,"0")],
  ["Hi-Lo bets (recent)",fmt(S.history.length)],["Hi-Lo profit (recent)",(diceProfit>=0?"+":"")+fmt(diceProfit)+" sats"],
  ["Sports demo bets",fmt(S.sportsBets.length)+" ("+open+" open)"],["Lottery tickets",fmt(S.lotTickets.length)],
- ["Lottery pool",fmt(S.lotPool)+" play sats"],["Progressive jackpot pool",fmt(S.jackpotPool)+" play sats (cap 370,000)"],["Active boosts",fmt(activeBoosts)],
+ ["Lottery pool",fmt(S.lotPool)+" play sats"],["Progressive jackpot pool",fmt(S.jackpotPool)+" play sats (Phase 1 cap 74,000)"],["Active boosts",fmt(activeBoosts)],
  ["Referral ID",S.uid]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");}
 renderEvents();
 newCaptcha();save();render();
