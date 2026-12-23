@@ -41,6 +41,9 @@ section{display:none}section.active{display:block}
 .badge{display:inline-block;background:#2e6da4;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:900}
 details{border-bottom:1px solid #d5dee8;padding:10px 0}summary{cursor:pointer;font-weight:700;color:#1b4f72}
 .big{font-size:30px;color:#e67e00}
+a.btn{display:inline-block;text-decoration:none;text-align:center}
+.casino-card h3{font-size:22px;margin-bottom:6px}
+.rg{background:#fdf2f2;border:1px solid #c0392b;color:#7b241c;border-radius:6px;padding:14px;margin-bottom:16px}
 @media(max-width:640px){.roll{font-size:42px}.pill{margin-left:0;width:100%;text-align:center}.brand{width:100%}}
 </style></head><body>
 <header><nav>
@@ -52,12 +55,14 @@ details{border-bottom:1px solid #d5dee8;padding:10px 0}summary{cursor:pointer;fo
 <button data-tab="betting">⚽ Betting</button><button data-tab="lottery">🎟 Lottery</button>
 <button data-tab="rewards">★ Rewards</button><button data-tab="referrals">👥 Referrals</button>
 <button data-tab="withdraw">⇪ Withdraw</button>
+<div class="menuhead">PARTNERS</div>
+<button data-tab="casinos">🎰 Casinos</button>
 <div class="menuhead">INFO</div>
 <button data-tab="stats">📊 Stats</button><button data-tab="faq">? FAQ</button>
 </div></div>
 <button data-tab="roll" class="active">FREE ROLL</button><button data-tab="multiply">MULTIPLY</button>
 <button data-tab="betting">BETTING</button><button data-tab="lottery">LOTTERY</button>
-<button data-tab="rewards">REWARDS</button><button data-tab="referrals">REFERRALS</button><button data-tab="withdraw">WITHDRAW</button>
+<button data-tab="rewards">REWARDS</button><button data-tab="referrals">REFERRALS</button><button data-tab="casinos">CASINOS</button><button data-tab="withdraw">WITHDRAW</button>
 <div class="pill mono"><b id="bal">0</b> sats · <span id="rp">0</span> RP</div>
 </nav></header>
 <main>
@@ -144,6 +149,35 @@ details{border-bottom:1px solid #d5dee8;padding:10px 0}summary{cursor:pointer;fo
 <button class="btn" id="demoDraw">Run demo draw now</button>
 <p class="small">Each ticket is a random number 00000–99999. Exact match with the drawn number wins the pool in this demo; otherwise the pool keeps growing. Real lottery rules, licensing, and payouts would need a real backend and legal review.</p>
 </div></section>
+
+<section id="casinos"><div class="card"><h2>Casinos</h2>
+<p>Three crypto casino partners we plan to feature. Review each site's games, deposit and withdrawal options, fees, limits, and terms yourself before signing up or depositing — offers and availability change and vary by location.</p>
+<p class="small"><b>Affiliate disclosure:</b> once our real referral links are added, we may earn an affiliate commission if you sign up or deposit through them. <b>5% bonus offer through us — terms apply, bonus credited only after verified signup/deposit through our link and confirmation; details posted before launch.</b></p>
+<p class="small">Referral links are being added: the Visit buttons below currently use clearly marked placeholder referral URLs and must be replaced with Mike's real referral links before launch.</p></div>
+<div class="grid">
+<div class="card casino-card"><h3>Bspin</h3>
+<p>Crypto casino platform. Check the site for its current game selection, account requirements, and deposit/withdrawal options and terms.</p>
+<p class="small"><b>5% bonus offer through us — terms apply, bonus credited only after verified signup/deposit through our link and confirmation; details posted before launch.</b></p>
+<!-- PLACEHOLDER REFERRAL LINK: replace the entire href below with Mike's real Bspin referral/affiliate link before launch. Do not publish the placeholder. -->
+<p><a class="btn" href="https://bspin.io/?ref=PLACEHOLDER_REPLACE_WITH_MIKE_BSPIN_REFERRAL_LINK" target="_blank" rel="sponsored noopener noreferrer">Visit Bspin</a></p>
+<p class="small">Referral link being added — this button is a placeholder until Mike's real referral link is inserted.</p></div>
+<div class="card casino-card"><h3>BetFury</h3>
+<p>Crypto casino platform. Check the site for its current game selection, account requirements, and deposit/withdrawal options and terms.</p>
+<p class="small"><b>5% bonus offer through us — terms apply, bonus credited only after verified signup/deposit through our link and confirmation; details posted before launch.</b></p>
+<!-- PLACEHOLDER REFERRAL LINK: replace the entire href below with Mike's real BetFury referral/affiliate link before launch. Do not publish the placeholder. -->
+<p><a class="btn" href="https://betfury.io/?ref=PLACEHOLDER_REPLACE_WITH_MIKE_BETFURY_REFERRAL_LINK" target="_blank" rel="sponsored noopener noreferrer">Visit BetFury</a></p>
+<p class="small">Referral link being added — this button is a placeholder until Mike's real referral link is inserted.</p></div>
+<div class="card casino-card"><h3>TrustDice</h3>
+<p>Crypto casino platform. Check the site for its current game selection, account requirements, and deposit/withdrawal options and terms.</p>
+<p class="small"><b>5% bonus offer through us — terms apply, bonus credited only after verified signup/deposit through our link and confirmation; details posted before launch.</b></p>
+<!-- PLACEHOLDER REFERRAL LINK: replace the entire href below with Mike's real TrustDice referral/affiliate link before launch. Do not publish the placeholder. -->
+<p><a class="btn" href="https://trustdice.win/?ref=PLACEHOLDER_REPLACE_WITH_MIKE_TRUSTDICE_REFERRAL_LINK" target="_blank" rel="sponsored noopener noreferrer">Visit TrustDice</a></p>
+<p class="small">Referral link being added — this button is a placeholder until Mike's real referral link is inserted.</p></div>
+</div>
+<div class="rg"><h3>Responsible gambling — 18+/19+</h3>
+<p><b>Adults only:</b> 18+ in Manitoba, 19+ where applicable, and only where online gambling is legal. Not available where prohibited — check your local laws and each operator's restricted-jurisdiction list before playing.</p>
+<p>Gambling involves risk and you can lose money. Never gamble with money you cannot afford to lose, set deposit and time limits, and do not chase losses. If gambling stops being fun, use the operator's self-exclusion tools and get help: contact your provincial problem-gambling helpline or the Responsible Gambling Council (responsiblegambling.org) for Canadian support resources.</p></div>
+</section>
 
 <section id="stats"><div class="card"><h2>Stats (demo, this browser)</h2>
 <table class="mono"><tbody id="statsBody"></tbody></table>
