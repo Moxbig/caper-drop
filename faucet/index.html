@@ -76,7 +76,7 @@ details{border-bottom:1px solid #d5dee8;padding:10px 0}summary{cursor:pointer;fo
 <tr><th>Roll</th><th>Payout</th></tr>
 <tr><td>0 – 9885</td><td>2 sats</td></tr><tr><td>9886 – 9985</td><td>20 sats</td></tr>
 <tr><td>9986 – 9993</td><td>200 sats</td></tr><tr><td>9994 – 9997</td><td>2,000 sats</td></tr>
-<tr><td>9998 – 9999</td><td>20,000 sats</td></tr><tr><td>10000</td><td>200,000 sats jackpot</td></tr>
+<tr><td>9998 – 9999</td><td>20,000 sats</td></tr><tr><td>10000</td><td>75,000 sats jackpot</td></tr>
 </table><p class="small">Active boost multiplies base payout. Demo only.</p></div></section>
 
 <section id="multiply"><div class="card"><h2>Multiply — Hi-Lo Dice (demo)</h2>
@@ -180,7 +180,7 @@ $("menuBtn").onclick=e=>{e.stopPropagation();const open=$("menuPanel").classList
 document.addEventListener("click",e=>{if(!$("menuPanel").contains(e.target)){$("menuPanel").classList.remove("open");$("menuBtn").setAttribute("aria-expanded","false");}});
 // captcha placeholder
 let capA=0;function newCaptcha(){const a=1+Math.floor(Math.random()*9),b=1+Math.floor(Math.random()*9);capA=a+b;$("captchaQ").textContent=`${a} + ${b} = ?`;$("captchaA").value="";}
-function payoutFor(r){if(r===10000)return 200000;if(r>=9998)return 20000;if(r>=9994)return 2000;if(r>=9986)return 200;if(r>=9886)return 20;return 2;}
+function payoutFor(r){if(r===10000)return 75000;if(r>=9998)return 20000;if(r>=9994)return 2000;if(r>=9986)return 200;if(r>=9886)return 20;return 2;}
 function boostMult(){let m=1;const now=Date.now();for(const k in S.boosts){if(S.boosts[k]>now)m=Math.max(m,{"b100":2,"b500":6,"b1000":11}[k]||1);}return m;}
 function extraRP(){return (S.boosts.rp&&S.boosts.rp>Date.now())?5:0;}
 function tickTimer(){const left=S.lastRoll+3600000-Date.now();const btn=$("rollBtn");
