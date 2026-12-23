@@ -1,35 +1,42 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Neon Faucet — DEMO</title>
+<title>Classic Faucet — DEMO</title>
 <meta name="description" content="Demo crypto faucet. Play satoshis only, no real BTC payouts.">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0b0e14;color:#e5e7eb;font-family:system-ui,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#eef2f7;color:#222;font-family:Arial,Helvetica,system-ui,sans-serif}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-header{position:sticky;top:0;background:#0b0e14ee;border-bottom:1px solid #1f2937;padding:10px 14px;z-index:5}
-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;max-width:1100px;margin:auto}
-nav button{background:#121826;color:#00d4ff;border:1px solid #1f2937;border-radius:8px;padding:9px 12px;font-weight:700;cursor:pointer}
-nav button.active{color:#00ff88;border-color:#00ff88}
-.pill{margin-left:auto;background:#121826;border:1px solid #1f2937;border-radius:999px;padding:8px 12px}
-.pill b{color:#00ff88}.pill span{color:#00d4ff}
+header{position:sticky;top:0;background:linear-gradient(180deg,#2e6da4,#1b4f72);border-bottom:3px solid #f7931a;padding:10px 14px;z-index:5;box-shadow:0 2px 6px #0003}
+nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;max-width:1100px;margin:auto}
+.brand{color:#fff;font-weight:900;font-size:20px;margin-right:10px}.brand span{color:#f7931a}
+nav button{background:transparent;color:#dceefb;border:1px solid transparent;border-radius:4px;padding:9px 12px;font-weight:700;cursor:pointer;letter-spacing:.3px}
+nav button:hover{background:#ffffff22;color:#fff}
+nav button.active{background:#f7931a;color:#fff;border-color:#d97c06;box-shadow:inset 0 1px 0 #ffffff55}
+.pill{margin-left:auto;background:#fff;border:1px solid #c9d6e3;border-radius:999px;padding:8px 14px;color:#1b4f72;box-shadow:0 1px 3px #0002}
+.pill b{color:#e67e00}.pill span{color:#2e6da4;font-weight:700}
 main{max-width:1100px;margin:auto;padding:16px}
-.demo{background:#2a0a1a;border:1px solid #ff007f;color:#ffd7ea;border-radius:10px;padding:12px;margin-bottom:14px;font-weight:700}
-.card{background:#121826;border:1px solid #1f2937;border-radius:12px;padding:18px;margin-bottom:16px}
-h1{font-size:28px;margin:4px 0}h2{margin-top:0}
-table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #1f2937;padding:8px;text-align:left}
-.roll{font-size:56px;letter-spacing:6px;text-align:center;color:#00ff88;padding:18px}
-.btn{background:#00ff88;color:#04120a;border:0;border-radius:10px;padding:14px 22px;font-size:18px;font-weight:900;cursor:pointer}
-.btn:disabled{opacity:.4;cursor:not-allowed}.btn.blue{background:#00d4ff}.btn.mag{background:#ff007f;color:#fff}
-input,select{width:100%;background:#0b0e14;color:#fff;border:1px solid #1f2937;border-radius:8px;padding:11px;margin:6px 0}
+.demo{background:#fff3cd;border:1px solid #f7931a;color:#7a4a00;border-radius:6px;padding:12px;margin-bottom:14px;font-weight:700;box-shadow:0 1px 3px #0001}
+.card{background:#fff;border:1px solid #d5dee8;border-radius:6px;padding:18px;margin-bottom:16px;box-shadow:0 1px 4px #1b4f7214}
+h1{font-size:28px;margin:4px 0;color:#1b4f72}h2{margin-top:0;color:#1b4f72}h3{color:#2e6da4}
+table{width:100%;border-collapse:collapse}th{background:#2e6da4;color:#fff;text-align:left}th,td{border-bottom:1px solid #d5dee8;padding:8px;text-align:left}
+tr:nth-child(even) td{background:#f4f8fc}
+.roll{font-size:56px;letter-spacing:6px;text-align:center;color:#1b4f72;background:#f4f8fc;border:1px solid #d5dee8;border-radius:6px;padding:18px}
+.btn{background:linear-gradient(180deg,#f9a93b,#f7931a);color:#fff;border:1px solid #d97c06;border-radius:5px;padding:14px 22px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 2px 4px #0003;text-shadow:0 1px 1px #0004}
+.btn:hover{filter:brightness(1.06)}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.blue{background:linear-gradient(180deg,#3d85c6,#2e6da4);border-color:#1b4f72;font-size:15px;padding:11px 16px}
+.btn.mag{background:linear-gradient(180deg,#c0392b,#96281b);border-color:#7b241c}
+input,select{width:100%;background:#fff;color:#222;border:1px solid #b9c9d9;border-radius:4px;padding:11px;margin:6px 0}
+input:focus{outline:2px solid #f7931a55;border-color:#f7931a}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.small{color:#9ca3af;font-size:14px}.win{color:#00ff88}.lose{color:#ff007f}.blue{color:#00d4ff}
+.small{color:#5d6d7e;font-size:14px}.win{color:#1e8449;font-weight:700}.lose{color:#c0392b;font-weight:700}.blue{color:#2e6da4}
 section{display:none}section.active{display:block}
-.modal{display:none;position:fixed;inset:0;background:#000a;z-index:20}.modal.open{display:block}
-.modalbox{background:#121826;border:1px solid #1f2937;border-radius:12px;max-width:640px;margin:8vh auto;padding:20px;word-break:break-all}
+.modal{display:none;position:fixed;inset:0;background:#1b4f7288;z-index:20}.modal.open{display:block}
+.modalbox{background:#fff;border:1px solid #d5dee8;border-top:4px solid #f7931a;border-radius:6px;max-width:640px;margin:8vh auto;padding:20px;word-break:break-all;box-shadow:0 8px 30px #0004}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}
-@media(max-width:640px){.roll{font-size:42px}.pill{margin-left:0;width:100%}}
+@media(max-width:640px){.roll{font-size:42px}.pill{margin-left:0;width:100%;text-align:center}.brand{width:100%}}
 </style></head><body>
 <header><nav>
+<div class="brand">₿ Classic<span>Faucet</span></div>
 <button data-tab="roll" class="active">FREE ROLL</button><button data-tab="multiply">MULTIPLY</button>
 <button data-tab="rewards">REWARDS</button><button data-tab="referrals">REFERRALS</button><button data-tab="withdraw">WITHDRAW</button>
 <div class="pill mono"><b id="bal">0</b> sats · <span id="rp">0</span> RP</div>
